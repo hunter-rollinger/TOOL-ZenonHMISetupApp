@@ -92,7 +92,7 @@
 		<EmbeddedResource Include="RequiredFiles\jones.pow" />
 		<EmbeddedResource Include="RequiredFiles\logo_hmi.png" />
 		<EmbeddedResource Include="RequiredFiles\logo_tablet.png" />
-		<EmbeddedResource Include="RequiredFiles\Fonts.zip" />
+		<EmbeddedResource Include="RequiredFiles\fonts.zip" />
 		<EmbeddedResource Include="RequiredFiles\wireshark426.exe" />
 		<EmbeddedResource Include="RequiredFiles\ZenonSetup.config" />
 	</ItemGroup>

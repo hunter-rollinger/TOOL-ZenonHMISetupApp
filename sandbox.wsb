@@ -1,0 +1,20 @@
+<Configuration>
+	<ProtectedClient>Enable</ProtectedClient>
+	<MappedFolders>
+		<MappedFolder>
+			<HostFolder>C:\~REPOs\T - OptimateSetupApp</HostFolder>
+			<SandboxFolder>C:\OptimateSetupApp</SandboxFolder>
+			<ReadOnly>False</ReadOnly>
+		</MappedFolder>
+	</MappedFolders>
+	<MemoryInMB>4096</MemoryInMB>
+	<Networking>Enable</Networking>
+	<ClipboardRedirection>Enable</ClipboardRedirection>
+	<VGpu>Disable</VGpu>
+	<AudioInput>Disable</AudioInput>
+	<VideoInput>Disable</VideoInput>
+	<PrinterRedirection>Disable</PrinterRedirection>
+	<LogonCommand>
+		<Command></Command>
+	</LogonCommand>
+</Configuration>

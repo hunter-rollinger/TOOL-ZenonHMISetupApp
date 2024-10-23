@@ -1,4 +1,6 @@
-﻿namespace OptimateConfigurationApp
+﻿using System.Diagnostics;
+
+namespace OptimateConfigurationApp
 {
     public enum Devices { hmi, tablet, other };
     public enum PID // list of programs so they can be referenced easier
@@ -35,31 +37,94 @@
 
         public void autoConfig(bool[] install, bool[] settings)
         {
-            MessageBox.Show("complete");
+            MessageBox.Show("step 1");
             #region fonts
-            #endregion
-            #region firewall
-            #endregion
-            #region power plan
-            #endregion
-            #region install apps
-            #endregion
-            #region clear desktop
-            #endregion
-            #region shortcuts
+
+            string appName = "fontreg.exe";
+            string[] searchResults = Directory.GetFiles(home, appName, SearchOption.AllDirectories);
+            if (string.IsNullOrEmpty(searchResults[0]) == false)
+            {
+                string fontRegPath = searchResults[0];
+                var fontInstall = new ProcessStartInfo()
+                {
+                    FileName = appName,
+                    Arguments = "/copy",
+                    RedirectStandardOutput = true,
+                    RedirectStandardError = true,
+                    UseShellExecute = false,
+                    CreateNoWindow = true
+                };
+
+                using Process process = Process.Start(fontInstall)!;
+                process.WaitForExit();
+
+                string[] fontList = Directory.GetFiles(home, "*.ttf", SearchOption.AllDirectories);
+                bool[] results = new bool[fontList.Length];
+                int i = -1;
+
+                foreach (string font in fontList)
+                {
+                    i++;
+                    using (Font fontTest = new Font(
+                        font,
+                        12,
+                        FontStyle.Regular,
+                        GraphicsUnit.Pixel))
+                    {
+                        if (fontTest.Name == font)
+                        {
+                            results[i] = true;
+                        }
+                        else
+                        {
+                            results[i] = false;
+                        }
+                    };
+                }
+            }
+            else
+            {
+                var result = MessageBox.Show("Error retrieving fonts. Continue?", "Error", MessageBoxButtons.OKCancel);
+                if (result == DialogResult.Cancel)
+                {
+                    Environment.Exit(0);
+                }
+            }
             
             #endregion
+            MessageBox.Show("step 2");
+            #region firewall
+            #endregion
+            MessageBox.Show("step 3");
+            #region power plan
+            #endregion
+            MessageBox.Show("step 4");
+            #region install apps
+            #endregion
+            MessageBox.Show("step 5");
+            #region clear desktop
+            #endregion
+            MessageBox.Show("step 6");
+            #region shortcuts
+
+            #endregion
+            MessageBox.Show("step 7");
             #region identity
             #endregion
+            MessageBox.Show("step 8");
             #region static ip
             #endregion
+            MessageBox.Show("step 9");
             #region locale
             #endregion
+            MessageBox.Show("step 10");
             #region registry lockdown
             #endregion
+            MessageBox.Show("step 11");
             #region registry customizations
             #endregion
-
+            MessageBox.Show("end");
+            
             //Functions.psCommand($"Set-Timezone -Id \"{timezone}\"");
         }
     }

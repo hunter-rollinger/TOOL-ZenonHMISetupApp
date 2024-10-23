@@ -177,7 +177,7 @@ namespace OptimateConfigurationApp
                     "uvnc1381.msi",
                     "windirstat112.exe",
                     "jones.pow",
-                    "Fonts.zip",
+                    "fonts.zip",
                     "logo_hmi.png",
                     "logo_tablet.png",
                     //"aipscan391.exe",
@@ -250,7 +250,7 @@ namespace OptimateConfigurationApp
                 throw new Exception(errors);
             }
         }
-        public static string pinToTaskbar(string srcPath)
+        /*public static string pinToTaskbar(string srcPath)
         {
             if (!System.IO.File.Exists(srcPath))
             {
@@ -265,6 +265,6 @@ namespace OptimateConfigurationApp
             {
                 throw new FileNotFoundException($"Pin of item at {srcPath} failed.");
             }
-        }
+        }*/
     }
 }
