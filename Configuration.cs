@@ -1,14 +1,12 @@
 ﻿using System.Diagnostics;
+using System.Drawing.Text;
 
 namespace OptimateConfigurationApp
 {
     public enum Devices { hmi, tablet, other };
-    public enum PID // list of programs so they can be referenced easier
-    {
-        powerPlan, shortcuts, clearDesktop, deviceID, language,
-        staticIP, firewall, zenFonts, regeditLockdown, regeditCustom,
-        adobeInstall, vncInstall, windirInstall, scannerInstall, sharkInstall
-    };  // why does this exist?
+    public enum Identification { customer, serialNumber, deviceIP, locale, timezone, geoID };
+    public enum Options { fonts, firewall, powerPlan, clearDesktop, autostartZenon, shortcuts, regLockdown, regCustom };
+    public enum Applications { zenon, adobe, vnc, windirstat, aipscan, wireshark };
 
     partial class SetupProgressForm
     {
@@ -65,13 +63,10 @@ namespace OptimateConfigurationApp
                 foreach (string font in fontList)
                 {
                     i++;
-                    using (Font fontTest = new Font(
-                        font,
-                        12,
-                        FontStyle.Regular,
-                        GraphicsUnit.Pixel))
+                    var fontsCollection = new InstalledFontCollection();
+                    foreach (var fontFamily in fontsCollection.Families)
                     {
-                        if (fontTest.Name == font)
+                        if (fontFamily.Name == font)
                         {
                             results[i] = true;
                         }
@@ -79,7 +74,7 @@ namespace OptimateConfigurationApp
                         {
                             results[i] = false;
                         }
-                    };
+                    }
                 }
             }
             else
@@ -87,7 +82,7 @@ namespace OptimateConfigurationApp
                 var result = MessageBox.Show("Error retrieving fonts. Continue?", "Error", MessageBoxButtons.OKCancel);
                 if (result == DialogResult.Cancel)
                 {
-                    Environment.Exit(0);
+                    Functions.exitApp(false, 1);
                 }
             }
             

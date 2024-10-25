@@ -14,7 +14,7 @@ namespace OptimateConfigurationApp
         }
         private void MainForm_Closed(object sender, EventArgs e)
         {
-            Environment.Exit(0);
+            Functions.exitApp(false, 0);
         }
         private void selectionChanged(object sender, EventArgs e)
         {

@@ -95,6 +95,7 @@
 		<EmbeddedResource Include="RequiredFiles\fonts.zip" />
 		<EmbeddedResource Include="RequiredFiles\wireshark426.exe" />
 		<EmbeddedResource Include="RequiredFiles\ZenonSetup.config" />
+		<EmbeddedResource Include="RequiredFiles\syspin.exe" />
 	</ItemGroup>
 
 

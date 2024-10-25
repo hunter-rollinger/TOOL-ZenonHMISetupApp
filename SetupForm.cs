@@ -15,7 +15,7 @@
         }
         public void SetupForm_Closed(object sender, EventArgs e)
         {
-            Environment.Exit(0);
+            Functions.exitApp(false, 0);
         }
         private void continueButton_Click(object sender, EventArgs e)
         {

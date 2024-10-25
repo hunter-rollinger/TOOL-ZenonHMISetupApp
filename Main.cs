@@ -58,12 +58,12 @@ namespace OptimateConfigurationApp
                                         case 1: // progs 0-2
                                             for (int i = 0; i < run.progs.Length - 2; i++) { run.progs[i] = true; }
                                             for (int i = 0; i < run.settings.Length; i++) { run.settings[i] = true; }
-                                            Application.Run(config);
+                                            Application.Run(config);    // needs to be modified to match program list in configuration
                                             break;
                                         case 2:
                                             for (int i = 0; i < run.progs.Length; i++) { run.progs[i] = true; }
                                             for (int i = 0; i < run.settings.Length; i++) { run.settings[i] = true; }
-                                            Application.Run(config);
+                                            Application.Run(config);    // needs to be modified to match program list in configuration
                                             break;
                                         case 3:
                                             try
@@ -86,25 +86,42 @@ namespace OptimateConfigurationApp
                                             }
                                             break;
                                         default:
-                                            MessageBox.Show("Invalid configuration file.", run.titleBarText, MessageBoxButtons.OK);
-                                            Environment.Exit(0);
+                                            MessageBox.Show("Invalid configuration file.", run.titleBarText, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                            Functions.exitApp(false, 11);
                                             break;
                                     }
                                 }
                                 else
                                 {
-                                    MessageBox.Show("Invalid Device in Configuration File Type.", run.titleBarText, MessageBoxButtons.OK);
-                                    Environment.Exit(0);
+                                    MessageBox.Show("Invalid Device Type in Configuration File.", run.titleBarText, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                    Functions.exitApp(false, 11);
                                 }
                             }
                             else
                             {   // config file exists but autorun is set to false
-                                Application.Run(new MainForm(run));
+                                var response = MessageBox.Show("Configuration file is present but autorun is set to false. Load program?", run.titleBarText, MessageBoxButtons.YesNo, MessageBoxIcon.Asterisk);
+                                if (response == DialogResult.Yes)
+                                {
+                                    Application.Run(new MainForm(run));
+                                }
+                                else
+                                {
+                                    Functions.exitApp(false);
+                                }
                             }
                         }
                         else
                         {   // cfg file is empty or could not be read
-                            Application.Run(new MainForm(run));
+                            var response = MessageBox.Show("Configuration file is empty or could not be read. Load program?", run.titleBarText, MessageBoxButtons.YesNo, MessageBoxIcon.Asterisk);
+                            if (response == DialogResult.Yes)
+                            {
+                                Application.Run(new MainForm(run));
+                            }
+                            else
+                            {
+                                Functions.exitApp(false);
+                            }
+                            
                         }
                     }
                     else
@@ -114,14 +131,14 @@ namespace OptimateConfigurationApp
                 }
                 else
                 {   // program was placed on desktop
-                    MessageBox.Show("The desktop is not a valid location for this application. Please move it somewhere else.", run.titleBarText, MessageBoxButtons.OK);
-                    Environment.Exit(0);
+                    MessageBox.Show("The desktop is not a valid location for this application. Please move it somewhere else.", run.titleBarText, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    Functions.exitApp(false, 16);
                 }
             }
             else
             {   // operating system is not windows
-                MessageBox.Show("Unsupported Operating System.", run.titleBarText, MessageBoxButtons.OK);
-                Environment.Exit(0);
+                MessageBox.Show("Unsupported Operating System.", run.titleBarText, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Functions.exitApp(false, 10);
             }
         }
     }

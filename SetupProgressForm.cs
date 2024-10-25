@@ -17,7 +17,7 @@
             if (testRun == true)
             {
                 MessageBox.Show("Configuration file is valid. Test run success.", _run.titleBarText, MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
-                Environment.Exit(0);
+                Functions.exitApp(false, 0);
             }
         }
 

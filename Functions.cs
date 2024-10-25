@@ -182,7 +182,8 @@ namespace OptimateConfigurationApp
                     "logo_tablet.png",
                     //"aipscan391.exe",
                     "wireshark426.exe",
-                    "ZenonSetup.config"
+                    "ZenonSetup.config",
+                    "syspin.exe"
                 ];
 
                 foreach (string item in requiredItems)
@@ -195,18 +196,18 @@ namespace OptimateConfigurationApp
             }
             catch
             {
-                var result = MessageBox.Show("Error retrieving dependencies. Relaunch?", "Critical Error", MessageBoxButtons.RetryCancel);
+                var result = MessageBox.Show("Error retrieving dependencies. Relaunch?", "Critical Error", MessageBoxButtons.RetryCancel, MessageBoxIcon.Error);
                 if (result == DialogResult.Retry)
                 {
                     Application.Restart();
                 }
                 else
                 {
-                    Environment.Exit(0);
+                    exitApp(false, 2);
                 }
             }
         }
-        public static void exitApp(bool reboot)
+        public static void exitApp(bool reboot, int code = 0)
         {
             if (reboot)
             {
@@ -220,7 +221,7 @@ namespace OptimateConfigurationApp
             }
             else
             {
-                Environment.Exit(0);
+                Environment.Exit(code);
             }
         }
         public static string psCommand(string command)
@@ -250,21 +251,51 @@ namespace OptimateConfigurationApp
                 throw new Exception(errors);
             }
         }
-        /*public static string pinToTaskbar(string srcPath)
+        public static string pinToTaskbar(string filePath, bool pin = true)
         {
-            if (!System.IO.File.Exists(srcPath))
+            if (!System.IO.File.Exists(filePath))
             {
-                Type shellAppType = Type.GetTypeFromProgID("Shell.Application");
-                dynamic shell = Activator.CreateInstance(shellAppType);
-                dynamic folder = shell.NameSpace(Path.GetDirectoryName(srcPath));
-                dynamic folderItem = folder.ParseName(Path.GetFileName(srcPath));
-                folderItem.InvokeVerb("taskbarpin");
-                return $"{folderItem} pinned.";
+                string home = Directory.GetCurrentDirectory();
+                string exe = "syspin.exe";
+                string[] paths = Directory.GetFiles(home, exe);
+                string exePath = paths[0];
+                string args = "";
+                if (pin)
+                {
+                    args= "c:5386"; // pin to taskbar
+                }
+                else
+                {
+                    args = "c:5387"; // unpin from taskbar
+                }
+                ProcessStartInfo cmd = new()
+                {
+                    FileName = "cmd",
+                    Arguments = $"{exePath} \"{filePath}\" {args}",
+                    RedirectStandardOutput = true,
+                    RedirectStandardError = true,
+                    UseShellExecute = false,
+                    CreateNoWindow = true
+                };
+                using Process process = Process.Start(cmd)!;
+                process.WaitForExit();
+                string output = process.StandardOutput.ReadToEnd();
+                string errors = process.StandardError.ReadToEnd();
+                Console.WriteLine(output);
+                Console.WriteLine(errors);
+                if (errors == null)
+                {
+                    return output;
+                }
+                else
+                {
+                    throw new Exception(errors);
+                }
             }
             else
             {
-                throw new FileNotFoundException($"Pin of item at {srcPath} failed.");
+                throw new FileNotFoundException($"Pin of item at {filePath} failed.");
             }
-        }*/
+        }
     }
 }
