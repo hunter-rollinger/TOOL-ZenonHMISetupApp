@@ -8,11 +8,11 @@
         {
             InitializeComponent();
             _run = run;
+            Text = _run.titleBarText;
         }
 
         private void SetupProgressForm_Load(object sender, EventArgs e)
         {
-            Text = _run.titleBarText;
             expand_Click(sender, e);
             if (testRun == true)
             {
@@ -46,7 +46,7 @@
 
         private void SetupProgressForm_Shown(object sender, EventArgs e)
         {
-            autoConfig(_run.progs, _run.settings);
+            autoConfig(_run.progs, _run.settings, _run.identity);
         }
     }
 }

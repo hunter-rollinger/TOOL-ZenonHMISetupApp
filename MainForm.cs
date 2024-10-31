@@ -2,14 +2,15 @@ namespace OptimateConfigurationApp
 {
     public partial class MainForm : Form
     {
+        public bool[] install = [false, false, false, false, false, false];
+        public bool[] settings = [false, false, false, false, false, false, false, false];
+        public bool[] identity = [false, false, false, false, false, false];
         public int installSelection;
-        public MainForm(Run run)
+        public MainForm(Run run, MainForm main = null)
         {
             InitializeComponent();
             _run = run;
-        }
-        private void MainForm_Load(object sender, EventArgs e)
-        {
+            _main = main;
             Text = _run.titleBarText;
         }
         private void MainForm_Closed(object sender, EventArgs e)
@@ -64,7 +65,7 @@ namespace OptimateConfigurationApp
                     if (result == DialogResult.Yes)
                     {
                         Hide();
-                        SetupForm setupForm = new SetupForm(_run);
+                        SetupForm setupForm = new SetupForm(_run, _main);
                         SetupProgressForm config = new SetupProgressForm(_run);
 
                         if (hmi.Checked)
@@ -80,33 +81,78 @@ namespace OptimateConfigurationApp
                             config.deviceType = (int)Devices.other;
                         }
 
-                        bool[] progs = [];
-                        bool[] settings = [];
-
                         if (installSelection == 1)
                         {
-                            for (int i = 0; i < progs.Length-2; i++) { progs[i] = true; }
-                            for (int i = 0; i < settings.Length; i++) { settings[i] = true; }
-                            config.autoConfig(progs, settings);
+                            // zenon, adobe, vnc, windirstat, ip scan, wireshark
+                            install = [true, true, true, false, false, false];
+                            // fonts, ports, power plan, desktop, autostart, shortcuts, reg lockdown, reg custom
+                            settings = [true, true, false, false, true, true, true, false];
                         }
                         else if (installSelection == 2)
                         {
-                            for (int i = 0; i < progs.Length; i++) { progs[i] = true; }
-                            for (int i = 0; i < settings.Length; i++) { settings[i] = true; }
-                            config.autoConfig(progs, settings);
+                            // zenon, adobe, vnc, windirstat, ip scan, wireshark
+                            install = [true, true, true, true, true, true];
+                            // fonts, ports, power plan, desktop, autostart, shortcuts, reg lockdown, reg custom
+                            settings = [true, true, true, true, true, true, true, true];
                         }
-                        else if (installSelection == 3)
+
+
+                        if (renameDevice.Checked)
+                        {
+                            config.serialNumber = serialNumber.Text;
+                            identity[1] = true;
+                        }
+                        
+                        if (setIP.Checked)
+                        {
+                            config.deviceIP = ipAddress.Text;
+                            identity[2] = true;
+                        }
+                        
+                        if (setLocale.Checked)
+                        { 
+                            config.locale = locale.Text;
+                            identity[3] = true;
+                        }
+                        
+                        if (setTimezone.Checked)
+                        {
+                            config.timezone = timezone.Text;
+                            identity[4] = true;
+                        }
+
+                        if (setGeoID.Checked)
+                        {
+                            try
+                            {
+                                config.geoID = int.Parse(geoID.Text);
+                                identity[5] = true;
+                            }
+                            catch
+                            {
+                                config.geoID = 0;
+                                identity[5] = false;
+                            }
+                        }
+
+                        if (installSelection != 3)
+                        {
+                            config.autoConfig(install, settings, identity);
+                        }
+                        else
                         {
                             setupForm.Show();
                         }
-
-                        config.deviceIP = ipAddress.Text;
-                        config.serialNumber = serialNumber.Text;
                     }
                     break;
                 default:
                     break;
             }
+        }
+
+        private void exit_Click(object sender, EventArgs e)
+        {
+            Functions.exitApp(false, 0);
         }
     }
 }

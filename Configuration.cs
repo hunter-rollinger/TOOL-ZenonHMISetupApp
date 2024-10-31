@@ -1,5 +1,4 @@
 ﻿using System.Diagnostics;
-using System.Drawing.Text;
 
 namespace OptimateConfigurationApp
 {
@@ -13,10 +12,10 @@ namespace OptimateConfigurationApp
         public int deviceType;
         public string? deviceIP;
         public string? serialNumber;
-        public bool testRun;
         public string? locale;
         public string? timezone;
         public int? geoID;
+        public bool testRun;
 
         static readonly string home = Directory.GetCurrentDirectory();
 
@@ -33,7 +32,7 @@ namespace OptimateConfigurationApp
             ["Wireshark.exe", "wireshark426.exe", @"C:\Program Files\Wireshark", "/S"]
         ];
 
-        public void autoConfig(bool[] install, bool[] settings)
+        public void autoConfig(bool[] install, bool[] settings, bool[] identity)
         {
             MessageBox.Show("step 1");
             #region fonts
@@ -54,28 +53,7 @@ namespace OptimateConfigurationApp
                 };
 
                 using Process process = Process.Start(fontInstall)!;
-                process.WaitForExit();
-
-                string[] fontList = Directory.GetFiles(home, "*.ttf", SearchOption.AllDirectories);
-                bool[] results = new bool[fontList.Length];
-                int i = -1;
-
-                foreach (string font in fontList)
-                {
-                    i++;
-                    var fontsCollection = new InstalledFontCollection();
-                    foreach (var fontFamily in fontsCollection.Families)
-                    {
-                        if (fontFamily.Name == font)
-                        {
-                            results[i] = true;
-                        }
-                        else
-                        {
-                            results[i] = false;
-                        }
-                    }
-                }
+                process.WaitForExit();           
             }
             else
             {

@@ -2,16 +2,17 @@
 {
     public partial class SetupForm : Form
     {
-        
-        public SetupForm(Run run)
+
+        public SetupForm(Run run, MainForm main)
         {
             InitializeComponent();
             _run = run;
+            _main = main;
+            Text = _run.titleBarText;
         }
         public void SetupForm_Load()
         {
             updateAll_CheckBox(true);
-            Text = _run.titleBarText;
         }
         public void SetupForm_Closed(object sender, EventArgs e)
         {
@@ -19,19 +20,18 @@
         }
         private void continueButton_Click(object sender, EventArgs e)
         {
-             bool[] settings = [
+            bool[] settings = [
+                zenonInstall.Checked,
                 powerPlan.Checked,
                 shortcuts.Checked,
                 clearDesktop.Checked,
-                deviceID.Checked,
-                language.Checked,
-                staticIP.Checked,
                 firewall.Checked,
                 zenFonts.Checked,
                 regeditLockdown.Checked,
                 regeditCustom.Checked
             ];
             bool[] install = [
+                zenonInstall.Checked,
                 adobeInstall.Checked,
                 vncInstall.Checked,
                 windirInstall.Checked,
@@ -41,7 +41,7 @@
 
             Hide();
             SetupProgressForm config = new SetupProgressForm(_run);
-            config.autoConfig(install, settings);
+            config.autoConfig(install, settings, _main.identity);
         }
         private void selectAll_Click(object sender, EventArgs e)
         {
@@ -56,9 +56,6 @@
             powerPlan.Checked = state;
             shortcuts.Checked = state;
             clearDesktop.Checked = state;
-            deviceID.Checked = state;
-            language.Checked = state;
-            staticIP.Checked = state;
             firewall.Checked = state;
             zenFonts.Checked = state;
             regeditLockdown.Checked = state;
@@ -68,6 +65,8 @@
             windirInstall.Checked = state;
             scannerInstall.Checked = state;
             sharkInstall.Checked = state;
+            zenonInstall.Checked = state;
+            autoZenon.Checked = state;
         }
     }
 }

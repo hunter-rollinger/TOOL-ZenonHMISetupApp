@@ -31,19 +31,18 @@
             Label label2;
             Label label1;
             table = new TableLayoutPanel();
-            language = new CheckBox();
-            deviceID = new CheckBox();
-            clearDesktop = new CheckBox();
-            shortcuts = new CheckBox();
-            powerPlan = new CheckBox();
-            staticIP = new CheckBox();
+            zenonInstall = new CheckBox();
             sharkInstall = new CheckBox();
             scannerInstall = new CheckBox();
             windirInstall = new CheckBox();
             vncInstall = new CheckBox();
             adobeInstall = new CheckBox();
-            firewall = new CheckBox();
             zenFonts = new CheckBox();
+            firewall = new CheckBox();
+            powerPlan = new CheckBox();
+            clearDesktop = new CheckBox();
+            shortcuts = new CheckBox();
+            autoZenon = new CheckBox();
             regeditLockdown = new CheckBox();
             regeditCustom = new CheckBox();
             continueButton = new Button();
@@ -81,29 +80,29 @@
             // table
             // 
             table.BackColor = Color.Transparent;
-            table.ColumnCount = 2;
+            table.ColumnCount = 3;
             table.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 200F));
             table.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 150F));
-            table.Controls.Add(language, 0, 5);
-            table.Controls.Add(deviceID, 0, 4);
-            table.Controls.Add(clearDesktop, 0, 3);
-            table.Controls.Add(shortcuts, 0, 2);
-            table.Controls.Add(powerPlan, 0, 1);
+            table.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 180F));
+            table.Controls.Add(zenonInstall, 1, 1);
             table.Controls.Add(label2, 0, 0);
-            table.Controls.Add(staticIP, 0, 6);
-            table.Controls.Add(sharkInstall, 1, 5);
-            table.Controls.Add(scannerInstall, 1, 4);
-            table.Controls.Add(windirInstall, 1, 3);
-            table.Controls.Add(vncInstall, 1, 2);
-            table.Controls.Add(adobeInstall, 1, 1);
             table.Controls.Add(label1, 1, 0);
-            table.Controls.Add(firewall, 0, 7);
-            table.Controls.Add(zenFonts, 0, 8);
-            table.Controls.Add(regeditLockdown, 0, 9);
-            table.Controls.Add(regeditCustom, 0, 10);
+            table.Controls.Add(sharkInstall, 1, 6);
+            table.Controls.Add(scannerInstall, 1, 5);
+            table.Controls.Add(windirInstall, 1, 4);
+            table.Controls.Add(vncInstall, 1, 3);
+            table.Controls.Add(adobeInstall, 1, 2);
+            table.Controls.Add(zenFonts, 0, 1);
+            table.Controls.Add(firewall, 0, 2);
+            table.Controls.Add(powerPlan, 0, 3);
+            table.Controls.Add(clearDesktop, 0, 4);
+            table.Controls.Add(shortcuts, 0, 6);
+            table.Controls.Add(autoZenon, 0, 5);
+            table.Controls.Add(regeditLockdown, 0, 7);
+            table.Controls.Add(regeditCustom, 0, 8);
             table.Location = new Point(12, 12);
             table.Name = "table";
-            table.RowCount = 12;
+            table.RowCount = 9;
             table.RowStyles.Add(new RowStyle(SizeType.Absolute, 27F));
             table.RowStyles.Add(new RowStyle(SizeType.Absolute, 25F));
             table.RowStyles.Add(new RowStyle(SizeType.Absolute, 25F));
@@ -113,89 +112,21 @@
             table.RowStyles.Add(new RowStyle(SizeType.Absolute, 25F));
             table.RowStyles.Add(new RowStyle(SizeType.Absolute, 25F));
             table.RowStyles.Add(new RowStyle(SizeType.Absolute, 25F));
-            table.RowStyles.Add(new RowStyle(SizeType.Absolute, 25F));
-            table.RowStyles.Add(new RowStyle(SizeType.Absolute, 25F));
-            table.RowStyles.Add(new RowStyle(SizeType.Absolute, 25F));
-            table.Size = new Size(350, 277);
+            table.Size = new Size(350, 227);
             table.TabIndex = 6;
             // 
-            // language
+            // zenonInstall
             // 
-            language.Anchor = AnchorStyles.Left;
-            language.AutoSize = true;
-            language.BackColor = Color.Transparent;
-            language.Cursor = Cursors.Hand;
-            language.Location = new Point(3, 130);
-            language.Name = "language";
-            language.Size = new Size(142, 19);
-            language.TabIndex = 17;
-            language.Text = "Set Region and Locale";
-            language.UseVisualStyleBackColor = false;
-            // 
-            // deviceID
-            // 
-            deviceID.Anchor = AnchorStyles.Left;
-            deviceID.AutoSize = true;
-            deviceID.BackColor = Color.Transparent;
-            deviceID.Cursor = Cursors.Hand;
-            deviceID.Location = new Point(3, 105);
-            deviceID.Name = "deviceID";
-            deviceID.Size = new Size(153, 19);
-            deviceID.TabIndex = 16;
-            deviceID.Text = "Set Device Identification";
-            deviceID.UseVisualStyleBackColor = false;
-            // 
-            // clearDesktop
-            // 
-            clearDesktop.Anchor = AnchorStyles.Left;
-            clearDesktop.AutoSize = true;
-            clearDesktop.BackColor = Color.Transparent;
-            clearDesktop.Cursor = Cursors.Hand;
-            clearDesktop.Location = new Point(3, 80);
-            clearDesktop.Name = "clearDesktop";
-            clearDesktop.Size = new Size(99, 19);
-            clearDesktop.TabIndex = 15;
-            clearDesktop.Text = "Clear Desktop";
-            clearDesktop.UseVisualStyleBackColor = false;
-            // 
-            // shortcuts
-            // 
-            shortcuts.Anchor = AnchorStyles.Left;
-            shortcuts.AutoSize = true;
-            shortcuts.BackColor = Color.Transparent;
-            shortcuts.Cursor = Cursors.Hand;
-            shortcuts.Location = new Point(3, 55);
-            shortcuts.Name = "shortcuts";
-            shortcuts.Size = new Size(113, 19);
-            shortcuts.TabIndex = 14;
-            shortcuts.Text = "Create Shortcuts";
-            shortcuts.UseVisualStyleBackColor = false;
-            // 
-            // powerPlan
-            // 
-            powerPlan.Anchor = AnchorStyles.Left;
-            powerPlan.AutoSize = true;
-            powerPlan.BackColor = Color.Transparent;
-            powerPlan.Cursor = Cursors.Hand;
-            powerPlan.Location = new Point(3, 30);
-            powerPlan.Name = "powerPlan";
-            powerPlan.Size = new Size(117, 19);
-            powerPlan.TabIndex = 13;
-            powerPlan.Text = "Jones Power Plan";
-            powerPlan.UseVisualStyleBackColor = false;
-            // 
-            // staticIP
-            // 
-            staticIP.Anchor = AnchorStyles.Left;
-            staticIP.AutoSize = true;
-            staticIP.BackColor = Color.Transparent;
-            staticIP.Cursor = Cursors.Hand;
-            staticIP.Location = new Point(3, 155);
-            staticIP.Name = "staticIP";
-            staticIP.Size = new Size(87, 19);
-            staticIP.TabIndex = 18;
-            staticIP.Text = "Set Static IP";
-            staticIP.UseVisualStyleBackColor = false;
+            zenonInstall.Anchor = AnchorStyles.Left;
+            zenonInstall.AutoSize = true;
+            zenonInstall.BackColor = Color.Transparent;
+            zenonInstall.Cursor = Cursors.Hand;
+            zenonInstall.Location = new Point(203, 30);
+            zenonInstall.Name = "zenonInstall";
+            zenonInstall.Size = new Size(139, 19);
+            zenonInstall.TabIndex = 37;
+            zenonInstall.Text = "Zenon Service Engine";
+            zenonInstall.UseVisualStyleBackColor = false;
             // 
             // sharkInstall
             // 
@@ -203,7 +134,7 @@
             sharkInstall.AutoSize = true;
             sharkInstall.BackColor = Color.Transparent;
             sharkInstall.Cursor = Cursors.Hand;
-            sharkInstall.Location = new Point(203, 130);
+            sharkInstall.Location = new Point(203, 155);
             sharkInstall.Name = "sharkInstall";
             sharkInstall.Size = new Size(78, 19);
             sharkInstall.TabIndex = 10;
@@ -216,7 +147,7 @@
             scannerInstall.AutoSize = true;
             scannerInstall.BackColor = Color.Transparent;
             scannerInstall.Cursor = Cursors.Hand;
-            scannerInstall.Location = new Point(203, 105);
+            scannerInstall.Location = new Point(203, 130);
             scannerInstall.Name = "scannerInstall";
             scannerInstall.Size = new Size(116, 19);
             scannerInstall.TabIndex = 9;
@@ -229,7 +160,7 @@
             windirInstall.AutoSize = true;
             windirInstall.BackColor = Color.Transparent;
             windirInstall.Cursor = Cursors.Hand;
-            windirInstall.Location = new Point(203, 80);
+            windirInstall.Location = new Point(203, 105);
             windirInstall.Name = "windirInstall";
             windirInstall.Size = new Size(82, 19);
             windirInstall.TabIndex = 8;
@@ -242,7 +173,7 @@
             vncInstall.AutoSize = true;
             vncInstall.BackColor = Color.Transparent;
             vncInstall.Cursor = Cursors.Hand;
-            vncInstall.Location = new Point(203, 55);
+            vncInstall.Location = new Point(203, 80);
             vncInstall.Name = "vncInstall";
             vncInstall.Size = new Size(88, 19);
             vncInstall.TabIndex = 6;
@@ -255,25 +186,12 @@
             adobeInstall.AutoSize = true;
             adobeInstall.BackColor = Color.Transparent;
             adobeInstall.Cursor = Cursors.Hand;
-            adobeInstall.Location = new Point(203, 30);
+            adobeInstall.Location = new Point(203, 55);
             adobeInstall.Name = "adobeInstall";
             adobeInstall.Size = new Size(119, 19);
             adobeInstall.TabIndex = 7;
             adobeInstall.Text = "Adobe Reader DC";
             adobeInstall.UseVisualStyleBackColor = false;
-            // 
-            // firewall
-            // 
-            firewall.Anchor = AnchorStyles.Left;
-            firewall.AutoSize = true;
-            firewall.BackColor = Color.Transparent;
-            firewall.Cursor = Cursors.Hand;
-            firewall.Location = new Point(3, 180);
-            firewall.Name = "firewall";
-            firewall.Size = new Size(174, 19);
-            firewall.TabIndex = 21;
-            firewall.Text = "Configure Windows Firewall";
-            firewall.UseVisualStyleBackColor = false;
             // 
             // zenFonts
             // 
@@ -281,12 +199,77 @@
             zenFonts.AutoSize = true;
             zenFonts.BackColor = Color.Transparent;
             zenFonts.Cursor = Cursors.Hand;
-            zenFonts.Location = new Point(3, 205);
+            zenFonts.Location = new Point(3, 30);
             zenFonts.Name = "zenFonts";
             zenFonts.Size = new Size(176, 19);
             zenFonts.TabIndex = 22;
             zenFonts.Text = "Install Zenon Required Fonts";
             zenFonts.UseVisualStyleBackColor = false;
+            // 
+            // firewall
+            // 
+            firewall.Anchor = AnchorStyles.Left;
+            firewall.AutoSize = true;
+            firewall.BackColor = Color.Transparent;
+            firewall.Cursor = Cursors.Hand;
+            firewall.Location = new Point(3, 55);
+            firewall.Name = "firewall";
+            firewall.Size = new Size(174, 19);
+            firewall.TabIndex = 21;
+            firewall.Text = "Configure Windows Firewall";
+            firewall.UseVisualStyleBackColor = false;
+            // 
+            // powerPlan
+            // 
+            powerPlan.Anchor = AnchorStyles.Left;
+            powerPlan.AutoSize = true;
+            powerPlan.BackColor = Color.Transparent;
+            powerPlan.Cursor = Cursors.Hand;
+            powerPlan.Location = new Point(3, 80);
+            powerPlan.Name = "powerPlan";
+            powerPlan.Size = new Size(117, 19);
+            powerPlan.TabIndex = 13;
+            powerPlan.Text = "Jones Power Plan";
+            powerPlan.UseVisualStyleBackColor = false;
+            // 
+            // clearDesktop
+            // 
+            clearDesktop.Anchor = AnchorStyles.Left;
+            clearDesktop.AutoSize = true;
+            clearDesktop.BackColor = Color.Transparent;
+            clearDesktop.Cursor = Cursors.Hand;
+            clearDesktop.Location = new Point(3, 105);
+            clearDesktop.Name = "clearDesktop";
+            clearDesktop.Size = new Size(99, 19);
+            clearDesktop.TabIndex = 15;
+            clearDesktop.Text = "Clear Desktop";
+            clearDesktop.UseVisualStyleBackColor = false;
+            // 
+            // shortcuts
+            // 
+            shortcuts.Anchor = AnchorStyles.Left;
+            shortcuts.AutoSize = true;
+            shortcuts.BackColor = Color.Transparent;
+            shortcuts.Cursor = Cursors.Hand;
+            shortcuts.Location = new Point(3, 155);
+            shortcuts.Name = "shortcuts";
+            shortcuts.Size = new Size(113, 19);
+            shortcuts.TabIndex = 14;
+            shortcuts.Text = "Create Shortcuts";
+            shortcuts.UseVisualStyleBackColor = false;
+            // 
+            // autoZenon
+            // 
+            autoZenon.Anchor = AnchorStyles.Left;
+            autoZenon.AutoSize = true;
+            autoZenon.BackColor = Color.Transparent;
+            autoZenon.Cursor = Cursors.Hand;
+            autoZenon.Location = new Point(3, 130);
+            autoZenon.Name = "autoZenon";
+            autoZenon.Size = new Size(116, 19);
+            autoZenon.TabIndex = 39;
+            autoZenon.Text = "Auto Start Zenon";
+            autoZenon.UseVisualStyleBackColor = false;
             // 
             // regeditLockdown
             // 
@@ -295,7 +278,7 @@
             regeditLockdown.BackColor = Color.Transparent;
             table.SetColumnSpan(regeditLockdown, 2);
             regeditLockdown.Cursor = Cursors.Hand;
-            regeditLockdown.Location = new Point(3, 230);
+            regeditLockdown.Location = new Point(3, 180);
             regeditLockdown.Name = "regeditLockdown";
             regeditLockdown.Size = new Size(210, 19);
             regeditLockdown.TabIndex = 35;
@@ -309,7 +292,7 @@
             regeditCustom.BackColor = Color.Transparent;
             table.SetColumnSpan(regeditCustom, 2);
             regeditCustom.Cursor = Cursors.Hand;
-            regeditCustom.Location = new Point(3, 255);
+            regeditCustom.Location = new Point(3, 205);
             regeditCustom.Name = "regeditCustom";
             regeditCustom.Size = new Size(237, 19);
             regeditCustom.TabIndex = 36;
@@ -318,7 +301,7 @@
             // 
             // continueButton
             // 
-            continueButton.Location = new Point(277, 300);
+            continueButton.Location = new Point(277, 250);
             continueButton.Name = "continueButton";
             continueButton.Size = new Size(85, 25);
             continueButton.TabIndex = 7;
@@ -328,7 +311,7 @@
             // 
             // selectNone
             // 
-            selectNone.Location = new Point(140, 300);
+            selectNone.Location = new Point(145, 250);
             selectNone.Name = "selectNone";
             selectNone.Size = new Size(85, 25);
             selectNone.TabIndex = 8;
@@ -338,7 +321,7 @@
             // 
             // selectAll
             // 
-            selectAll.Location = new Point(12, 300);
+            selectAll.Location = new Point(12, 250);
             selectAll.Name = "selectAll";
             selectAll.Size = new Size(85, 25);
             selectAll.TabIndex = 9;
@@ -351,7 +334,7 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.Control;
-            ClientSize = new Size(374, 337);
+            ClientSize = new Size(374, 286);
             Controls.Add(selectAll);
             Controls.Add(selectNone);
             Controls.Add(continueButton);
@@ -373,18 +356,16 @@
         #endregion
 
         private Run _run;
+        private MainForm _main;
         private TableLayoutPanel table;
         public CheckBox sharkInstall;
         public CheckBox vncInstall;
         public CheckBox windirInstall;
         public CheckBox scannerInstall;
         public CheckBox adobeInstall;
-        public CheckBox language;
-        public CheckBox deviceID;
         public CheckBox clearDesktop;
         public CheckBox shortcuts;
         public CheckBox powerPlan;
-        public CheckBox staticIP;
         public CheckBox firewall;
         public CheckBox zenFonts;
         public CheckBox regeditLockdown;
@@ -392,5 +373,7 @@
         private Button continueButton;
         private Button selectNone;
         private Button selectAll;
+        public CheckBox zenonInstall;
+        public CheckBox autoZenon;
     }
 }
