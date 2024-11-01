@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net8.0-windows10.0.26100.0</TargetFramework>
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -15,6 +15,8 @@
     <Platforms>AnyCPU;x64</Platforms>
     <ProduceReferenceAssembly>True</ProduceReferenceAssembly>
     <ApplicationManifest>Properties\app.manifest</ApplicationManifest>
+    <SupportedOSPlatformVersion>10.0.26100.0</SupportedOSPlatformVersion>
+    <PlatformTarget>x64</PlatformTarget>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
@@ -23,6 +25,7 @@
     <NoWarn>1701;1702</NoWarn>
     <WarningsAsErrors>$(WarningsAsErrors);NU1605</WarningsAsErrors>
     <DebugType>full</DebugType>
+    <Prefer32Bit>False</Prefer32Bit>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
@@ -31,6 +34,7 @@
     <NoWarn>1701;1702</NoWarn>
     <WarningsAsErrors>$(WarningsAsErrors);NU1605</WarningsAsErrors>
     <DebugType>full</DebugType>
+    <Prefer32Bit>False</Prefer32Bit>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
@@ -38,6 +42,7 @@
     <NoWarn>1701;1702</NoWarn>
     <WarningsAsErrors>$(WarningsAsErrors);NU1605</WarningsAsErrors>
     <DebugType>full</DebugType>
+    <Prefer32Bit>False</Prefer32Bit>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -45,6 +50,7 @@
     <NoWarn>1701;1702</NoWarn>
     <WarningsAsErrors>$(WarningsAsErrors);NU1605</WarningsAsErrors>
     <DebugType>full</DebugType>
+    <Prefer32Bit>False</Prefer32Bit>
   </PropertyGroup>
 
   <ItemGroup>
@@ -66,6 +72,15 @@
       <VersionMinor>0</VersionMinor>
       <VersionMajor>1</VersionMajor>
       <Guid>50a7e9b0-70ef-11d1-b75a-00a0c90564fe</Guid>
+      <Lcid>0</Lcid>
+      <Isolated>false</Isolated>
+      <EmbedInteropTypes>true</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="NetFwTypeLib">
+      <WrapperTool>tlbimp</WrapperTool>
+      <VersionMinor>0</VersionMinor>
+      <VersionMajor>1</VersionMajor>
+      <Guid>58fbcf7c-e7a9-467c-80b3-fc65e8fcca08</Guid>
       <Lcid>0</Lcid>
       <Isolated>false</Isolated>
       <EmbedInteropTypes>true</EmbedInteropTypes>

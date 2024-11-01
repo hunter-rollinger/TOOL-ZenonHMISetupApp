@@ -32,13 +32,13 @@
             {
                 expanded = true;
                 expand.Text = "Show Less Detail";
-                Height = 286;
+                Height = 304;
             }
             else
             {
                 expanded = false;
                 expand.Text = "Show More Detail";
-                Height = 130;
+                Height = 148;
             }
             outputlog.Visible = expanded;
             outputText.Visible = expanded;
@@ -46,7 +46,12 @@
 
         private void SetupProgressForm_Shown(object sender, EventArgs e)
         {
-            autoConfig(_run.progs, _run.settings, _run.identity);
+            installationProcess();
+        }
+
+        private async void installationProcess()
+        {
+            await autoConfig(_run.progs, _run.settings, _run.identity);
         }
     }
 }

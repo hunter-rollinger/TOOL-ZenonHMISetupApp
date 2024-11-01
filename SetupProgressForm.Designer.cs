@@ -31,8 +31,9 @@
             Label progresslabel;
             outputlog = new Label();
             progressBar = new ProgressBar();
-            outputText = new TextBox();
             expand = new Button();
+            outputText = new RichTextBox();
+            stageText = new RichTextBox();
             progresslabel = new Label();
             SuspendLayout();
             // 
@@ -48,7 +49,7 @@
             // outputlog
             // 
             outputlog.AutoSize = true;
-            outputlog.Location = new Point(12, 67);
+            outputlog.Location = new Point(12, 85);
             outputlog.Name = "outputlog";
             outputlog.Size = new Size(71, 15);
             outputlog.TabIndex = 4;
@@ -59,19 +60,12 @@
             progressBar.Location = new Point(12, 27);
             progressBar.Name = "progressBar";
             progressBar.Size = new Size(384, 23);
+            progressBar.Step = 1;
             progressBar.TabIndex = 0;
-            // 
-            // outputText
-            // 
-            outputText.Location = new Point(12, 85);
-            outputText.Multiline = true;
-            outputText.Name = "outputText";
-            outputText.Size = new Size(384, 150);
-            outputText.TabIndex = 1;
             // 
             // expand
             // 
-            expand.Location = new Point(276, 56);
+            expand.Location = new Point(276, 74);
             expand.Name = "expand";
             expand.Size = new Size(120, 23);
             expand.TabIndex = 5;
@@ -79,17 +73,46 @@
             expand.UseVisualStyleBackColor = true;
             expand.Click += expand_Click;
             // 
+            // outputText
+            // 
+            outputText.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            outputText.Location = new Point(12, 103);
+            outputText.MinimumSize = new Size(384, 150);
+            outputText.Name = "outputText";
+            outputText.ReadOnly = true;
+            outputText.ScrollBars = RichTextBoxScrollBars.ForcedBoth;
+            outputText.Size = new Size(384, 150);
+            outputText.TabIndex = 1;
+            outputText.TabStop = false;
+            outputText.Text = "";
+            // 
+            // stageText
+            // 
+            stageText.BorderStyle = BorderStyle.None;
+            stageText.Location = new Point(12, 53);
+            stageText.MaximumSize = new Size(384, 0);
+            stageText.Multiline = false;
+            stageText.Name = "stageText";
+            stageText.ReadOnly = true;
+            stageText.ScrollBars = RichTextBoxScrollBars.None;
+            stageText.ShortcutsEnabled = false;
+            stageText.Size = new Size(384, 15);
+            stageText.TabIndex = 7;
+            stageText.TabStop = false;
+            stageText.Text = "";
+            // 
             // SetupProgressForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.Control;
-            ClientSize = new Size(408, 247);
+            ClientSize = new Size(408, 265);
+            Controls.Add(stageText);
             Controls.Add(expand);
             Controls.Add(outputlog);
             Controls.Add(progresslabel);
-            Controls.Add(outputText);
             Controls.Add(progressBar);
+            Controls.Add(outputText);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             MinimizeBox = false;
@@ -108,9 +131,10 @@
         #endregion
         private Run _run;
         public ProgressBar progressBar;
-        public TextBox outputText;
         private Label progresslabel;
         private Button expand;
         private Label outputlog;
+        public RichTextBox outputText;
+        public RichTextBox stageText;
     }
 }

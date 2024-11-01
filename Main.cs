@@ -6,7 +6,7 @@ namespace OptimateConfigurationApp
         public bool[] identity = new bool[6];
         public bool[] settings = new bool[8];
         public bool[] progs = new bool[6];
-        [STAThread]
+        [MTAThread]
         internal static void Main()
         {
             ApplicationConfiguration.Initialize();
@@ -48,29 +48,42 @@ namespace OptimateConfigurationApp
                                 {
                                     string tmpS;
                                     bool tmpB;
+                                    int tmpI;
                                     int section;
                                     config.deviceType = int.Parse(device);
 
                                     // IDENTIFICATION
-                                    section = Array.FindIndex(cfgFile, z => z.Contains("identification"));
+                                    section = Array.FindIndex(cfgFile, z => z.Contains("identification")) + 1;
 
-                                    string customerName = cfgFile[section + 1].Split('=').Last() ?? string.Empty;
-                                    if (!string.IsNullOrEmpty(customerName)) { run.titleBarText = string.Concat(run.titleBarText, " : ", customerName); }
+                                    tmpI = (int)Identification.customer;
+                                    string customerName = cfgFile[section + tmpI].Split('=').Last() ?? string.Empty;
+                                    if (!string.IsNullOrEmpty(customerName))
+                                    {
+                                        run.titleBarText = string.Concat(run.titleBarText, " : ", customerName);
+                                        run.identity[tmpI] = true;
+                                    }
 
-                                    config.serialNumber = cfgFile[section + 2].Split('=').Last() ?? string.Empty;
-                                    if (string.IsNullOrEmpty(config.serialNumber)) { run.identity[1] = false; } else { run.identity[1] = true; }
+                                    tmpI = (int)Identification.serialNumber;
+                                    config.serialNumber = cfgFile[section + tmpI].Split('=').Last() ?? string.Empty;
+                                    if (string.IsNullOrEmpty(config.serialNumber)) { run.identity[tmpI] = false; } else { run.identity[tmpI] = true; }
 
-                                    config.deviceIP = cfgFile[section + 3].Split('=').Last() ?? string.Empty;
-                                    if (string.IsNullOrEmpty(config.deviceIP)) { run.identity[2] = false; } else { run.identity[2] = true; }
+                                    tmpI = (int)Identification.deviceIP;
+                                    config.deviceIP = cfgFile[section + tmpI].Split('=').Last() ?? string.Empty;
+                                    if (string.IsNullOrEmpty(config.deviceIP)) { run.identity[tmpI] = false; } else { run.identity[tmpI] = true; }
 
-                                    config.locale = cfgFile[section + 4].Split('=').Last() ?? string.Empty;
-                                    if (string.IsNullOrEmpty(config.locale)) { run.identity[3] = false; } else { run.identity[3] = true; }
+                                    tmpI = (int)Identification.locale;
+                                    config.locale = cfgFile[section + tmpI].Split('=').Last() ?? string.Empty;
+                                    if (string.IsNullOrEmpty(config.locale)) { run.identity[tmpI] = false; } else { run.identity[tmpI] = true; }
 
-                                    config.timezone = cfgFile[section + 5].Split('=').Last() ?? string.Empty;
-                                    if (string.IsNullOrEmpty(config.timezone)) { run.identity[4] = false; } else { run.identity[4] = true; }
+                                    tmpI = (int)Identification.timezone;
+                                    config.timezone = cfgFile[section + tmpI].Split('=').Last() ?? string.Empty;
+                                    if (string.IsNullOrEmpty(config.timezone)) { run.identity[tmpI] = false; } else { run.identity[tmpI] = true; }
 
-                                    try { config.geoID = int.Parse(cfgFile[section + 6].Split('=').Last()); } catch { config.geoID = 0; }
-                                    if (config.geoID == 0) { run.identity[5] = false; } else { run.identity[5] = true; }
+                                    tmpI = (int)Identification.geoID;
+                                    try { config.geoID = int.Parse(cfgFile[section + tmpI].Split('=').Last()); } catch { config.geoID = 0; }
+                                    if (config.geoID == 0) { run.identity[tmpI] = false; } else { run.identity[tmpI] = true; }
+
+                                    foreach (bool item in run.identity) { if (item) { config.totalTrue++; } }
 
                                     // OPTIONS
                                     section = Array.FindIndex(cfgFile, z => z.Contains("options"));
@@ -79,19 +92,23 @@ namespace OptimateConfigurationApp
                                         tmpS = cfgFile[section + x].Split('=').Last() ?? bool.FalseString;
                                         try { tmpB = bool.Parse(tmpS); } catch { tmpB = false; }
                                         run.settings[x-1] = tmpB;
+                                        if (tmpB) { config.totalTrue++; }
                                     }
 
                                     // APPLICATIONS
                                     section = Array.FindIndex(cfgFile, z => z.Contains("applications"));
                                     for (int x = 1; x < 7; x++)
                                     {
-                                        tmpS = cfgFile[25 + x].Split('=').Last() ?? bool.FalseString;
+                                        tmpS = cfgFile[section + x].Split('=').Last() ?? bool.FalseString;
                                         try { tmpB = bool.Parse(tmpS); } catch { tmpB = false; }
-                                        run.settings[x-1] = tmpB;
+                                        run.progs[x-1] = tmpB;
+                                        if (tmpB) { config.totalTrue++; }
                                     }
 
                                     // DEBUG
-                                    try { config.testRun = bool.Parse(cfgFile[Array.FindIndex(cfgFile, z => z.Contains("testRun"))].Split('=').Last()); } catch { config.testRun = false; }   // GET AND SET TEST RUN
+                                    try { config.testRun = bool.Parse(cfgFile[Array.FindIndex(cfgFile, z => z.Contains("configfiledebugging")) + 1].Split('=').Last()); } catch { config.testRun = false; }
+
+                                    config.progressBar.Maximum = config.totalTrue + 1;
 
                                     Application.Run(config);
                                 }

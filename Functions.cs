@@ -1,15 +1,68 @@
 ﻿using IWshRuntimeLibrary;
 using Microsoft.Win32;
 using System.Diagnostics;
+using System.Runtime.InteropServices;
+using System.Text;
 
 namespace OptimateConfigurationApp
 {
     public class Functions
     {
-        public static void newLine (TextBox textBox, string line)
+        private static readonly Font normal = new Font("Segoe UI", 9, FontStyle.Regular);
+        private static readonly Font bad = new Font("Segoe UI", 9, FontStyle.Bold);
+        public static void replaceText(RichTextBox textBox, string line)
         {
-            textBox.AppendText(Environment.NewLine);
-            textBox.AppendText(line);
+            if (textBox.InvokeRequired)
+            {
+                textBox.Invoke(new Action(() => replaceText(textBox, line)));
+            }
+            else
+            {
+                textBox.SuspendLayout();
+                textBox.Text = line;
+                textBox.ResumeLayout();
+            }
+        }
+        public static void newLine(RichTextBox textBox, string line, bool error = false, bool warning = false)
+        {
+            if (textBox.InvokeRequired)
+            {
+                textBox.Invoke(new Action(() => newLine(textBox, line, error, warning)));
+            }
+            else
+            {
+                textBox.SuspendLayout();
+                if (warning)
+                {
+                    textBox.SelectionFont = bad;
+                    textBox.SelectionColor = Color.Orange;
+                }
+                else if (error)
+                {
+                    textBox.SelectionFont = bad;
+                    textBox.SelectionColor = Color.Red;
+                }
+                else
+                {
+                    textBox.SelectionFont = normal;
+                    textBox.SelectionColor = Color.Black;
+                }
+                textBox.AppendText(line);
+                textBox.AppendText(Environment.NewLine);
+                textBox.ScrollToCaret();
+                textBox.ResumeLayout();
+            }
+        }
+        public static void progress(ProgressBar bar)
+        {
+            if (bar.InvokeRequired)
+            {
+                bar.Invoke(new Action(() => progress(bar)));
+            }
+            else
+            {
+                bar.PerformStep();
+            }
         }
         public class RegEdit
         {
@@ -71,7 +124,7 @@ namespace OptimateConfigurationApp
                     }
                     else
                     {
-                        string path = Path.Combine(baseKey.ToString(), keyPath);
+                        string path = System.IO.Path.Combine(baseKey.ToString(), keyPath);
                         return $@"Registry subkey not found at path {path}. Skipping delete.";
                     }
                 }
@@ -85,7 +138,7 @@ namespace OptimateConfigurationApp
                 try
                 {
                     baseKey.DeleteSubKeyTree(keyPath.ToLowerInvariant(), true);
-                    string path = Path.Combine(baseKey.ToString(), keyPath);
+                    string path = System.IO.Path.Combine(baseKey.ToString(), keyPath);
                     return $"Subkey {path} and all child items deleted.";
                 }
                 catch(Exception ex)
@@ -99,9 +152,9 @@ namespace OptimateConfigurationApp
             try
             {
                 var shell = new WshShell();
-                dstName = Path.GetFileNameWithoutExtension(dstName) + ".lnk";
-                string fullSrc = Path.Combine(srcPath, srcName);
-                string fullDst = Path.Combine(dstPath, dstName);
+                dstName = System.IO.Path.GetFileNameWithoutExtension(dstName) + ".lnk";
+                string fullSrc = System.IO.Path.Combine(srcPath, srcName);
+                string fullDst = System.IO.Path.Combine(dstPath, dstName);
                 var shortcut = (IWshShortcut)shell.CreateShortcut(fullDst);
                 shortcut.TargetPath = fullSrc;
                 shortcut.WorkingDirectory = fullSrc;
@@ -124,7 +177,7 @@ namespace OptimateConfigurationApp
         public static string installMsi(string appName, string msiName, string appDirectory, string arguments, bool installApp)
         {
             string msiLocation = Directory.GetCurrentDirectory();
-            string fullInstallPath = Path.Combine(appDirectory, appName);
+            string fullInstallPath = System.IO.Path.Combine(appDirectory, appName);
             try
             {
                 if (!System.IO.File.Exists(fullInstallPath))
@@ -147,7 +200,7 @@ namespace OptimateConfigurationApp
                     p.Start();
                     p.WaitForExit();
 
-                    if (Path.Exists(fullInstallPath))
+                    if (System.IO.Path.Exists(fullInstallPath))
                     {
                         return $"{appName} installed successfully.";
                     }
@@ -224,25 +277,25 @@ namespace OptimateConfigurationApp
                 Environment.Exit(code);
             }
         }
-        public static string psCommand(string command)
+        public static string cmdExecute(string file, string args)
         {
-            ProcessStartInfo psi = new()
+            ProcessStartInfo cmd = new()
             {
-                FileName = "powershell.exe",
-                Arguments = $"-Command \"{command}\"",
+                FileName = file,
+                Arguments = args,
                 RedirectStandardOutput = true,
                 RedirectStandardError = true,
                 UseShellExecute = false,
                 CreateNoWindow = true
             };
 
-            using Process process = Process.Start(psi)!;
-            process.WaitForExit();
+            using Process process = Process.Start(cmd)!;
+            if (!process.WaitForExit(10000)) { process.Kill(); }
             string output = process.StandardOutput.ReadToEnd();
             string errors = process.StandardError.ReadToEnd();
             Console.WriteLine(output);
             Console.WriteLine(errors);
-            if (errors == null)
+            if (string.IsNullOrWhiteSpace(errors))
             {
                 return output;
             }
@@ -296,6 +349,20 @@ namespace OptimateConfigurationApp
             {
                 throw new FileNotFoundException($"Pin of item at {filePath} failed.");
             }
+        }
+        [DllImport("shlwapi.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+        private static extern int SHLoadIndirectString(string pszSource, StringBuilder pszOutBuf, int cchOutBuf, IntPtr pvReserved);
+        public static string ResolveIndirectString(string resourceIdentifier)
+        {
+            StringBuilder result = new StringBuilder(256);
+            int hr = SHLoadIndirectString(resourceIdentifier, result, result.Capacity, IntPtr.Zero);
+
+            if (hr != 0)
+            {
+                throw new System.ComponentModel.Win32Exception(hr);
+            }
+
+            return result.ToString();
         }
     }
 }
