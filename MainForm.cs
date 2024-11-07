@@ -6,7 +6,7 @@ namespace OptimateConfigurationApp
         public bool[] settings = [false, false, false, false, false, false, false, false];
         public bool[] identity = [false, false, false, false, false, false];
         public int installSelection;
-        public MainForm(Run run, MainForm main = null)
+        public MainForm(Run run, MainForm main = null!)
         {
             InitializeComponent();
             _run = run;
@@ -19,8 +19,6 @@ namespace OptimateConfigurationApp
         }
         private void selectionChanged(object sender, EventArgs e)
         {
-            SetupProgressForm config = new SetupProgressForm(_run);
-
             if (standard.Checked)
             {
                 installSelection = 1;
@@ -65,8 +63,8 @@ namespace OptimateConfigurationApp
                     if (result == DialogResult.Yes)
                     {
                         Hide();
-                        SetupForm setupForm = new SetupForm(_run, _main);
-                        SetupProgressForm config = new SetupProgressForm(_run);
+                        SetupForm setupForm = new(_run, _main);
+                        SetupProgressForm config = new(_run);
 
                         if (hmi.Checked)
                         {

@@ -432,12 +432,10 @@
         #endregion
         private Run _run;
         private MainForm _main;
-        private Label label1;
         private RadioButton standard;
         private RadioButton advanced;
         private RadioButton custom;
         private Button continueButton;
-        private Label label2;
         private RadioButton hmi;
         private RadioButton tablet;
         private RadioButton other;

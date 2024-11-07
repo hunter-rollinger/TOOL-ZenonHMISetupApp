@@ -1,17 +1,29 @@
 ﻿using System.IO.Compression;
+using System.Runtime.InteropServices;
 using Microsoft.Win32;
 using NetFwTypeLib;
 
 namespace OptimateConfigurationApp
 {
     public enum Devices { invalid, hmi, tablet, other };
-    public enum Identification { customer, serialNumber, deviceIP, locale, timezone, geoID };
-    public enum Options { fonts, firewall, powerPlan, clearDesktop, autostartZenon, shortcuts, regLockdown, regCustom };
-    public enum Applications { zenon, adobe, vnc, windirstat, aipscan, wireshark };
+    public enum Identification { customer, serialNumber, deviceIP, subnetMask, locale, timezone, geoID };
+    public enum Options { fonts, firewall, powerPlan, clearDesktop, autostartZenon, shortcuts, regLockdown, regCustom, writeCache};
+    public enum Applications { zenon, zenonUpdate, adobe, vnc, windirstat, aipscan, wireshark };
 
     partial class SetupProgressForm
     {
+        #region variable declaration
 
+        static readonly string[] installerText = [
+            "Installing Zenon Service Engine...",
+            "Applying Zenon Build Update...",
+            "Installing Adobe Reader X...",
+            "Installing & Configuring VNC Viewer...",
+            "Installing WinDirStat...",
+            "Installing Angry IP Scanner...",
+            "Installing Wireshark..."
+            ];
+        
         public int deviceType;
         public string? deviceIP;
         public string? serialNumber;
@@ -36,48 +48,61 @@ namespace OptimateConfigurationApp
             ["Wireshark.exe", "wireshark426.exe", @"C:\Program Files\Wireshark", "/S"]
         ];
 
+        [DllImport("kernel32.dll", SetLastError = true)]
+        static extern bool setTimeZone([In] ref TIME_ZONE_INFORMATION lpTimeZoneInformation);
+        [DllImport("kernel32.dll", SetLastError = true)]
+        static extern bool setGeoID(int GeoId);
+        [DllImport("msvcrt.dll", SetLastError = true, CharSet = CharSet.Ansi)]
+        static extern IntPtr setlocale(int category, string locale);
+        const int LC_ALL = 0;
+
+        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+        struct TIME_ZONE_INFORMATION
+        {
+            public int Bias;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)]
+            public string StandardName;
+            public SYSTEMTIME StandardDate;
+            public int StandardBias;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)]
+            public string DaylightName;
+            public SYSTEMTIME DaylightDate;
+            public int DaylightBias;
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        struct SYSTEMTIME
+        {
+            public ushort Year;
+            public ushort Month;
+            public ushort DayOfWeek;
+            public ushort Day;
+            public ushort Hour;
+            public ushort Minute;
+            public ushort Second;
+            public ushort Milliseconds;
+        }
+
+        #endregion
+
         public Task autoConfig(bool[] install, bool[] settings, bool[] identity)
         {
             return Task.Run(() =>
             {
                 #region install applications
 
-                #region zenon
-
-                Functions.progress(progressBar);
-                Functions.replaceText(stageText, "");
-
-                #endregion
-                #region adobe
-
-                Functions.progress(progressBar);
-                Functions.replaceText(stageText, "");
-
-                #endregion
-                #region vnc
-
-                Functions.progress(progressBar);
-                Functions.replaceText(stageText, "");
-
-                #endregion
-                #region windirstat
-
-                Functions.progress(progressBar);
-                Functions.replaceText(stageText, "");
-
-                #endregion
-                #region ip scan
-
-                Functions.progress(progressBar);
-                Functions.replaceText(stageText, "");
-
-                #endregion
-                #region wireshark
-
-                Functions.progress(progressBar);
-                Functions.replaceText(stageText, "");
-
-                #endregion
+                for (int i = 0; i < programs.Length; i++)
+                {
+                    if (install[i])
+                    {
+                        Functions.progress(progressBar);
+                        string[] app = programs[i];
+                        Functions.replaceText(stageText, installerText[i]);
+                        Functions.newLine(outputText, installerText[i]);
+                        string output = Functions.installMsi(app[0], app[1], app[2], app[3]);
+                        Functions.newLine(outputText, output);
+                    }
+                }
 
                 #endregion
 
@@ -142,8 +167,8 @@ namespace OptimateConfigurationApp
                     Functions.replaceText(stageText, "Configuring firewall rules...");
                     try
                     {
-                        Type netFwPolicy2Type = Type.GetTypeFromProgID("HNetCfg.FwPolicy2");
-                        INetFwPolicy2 firewall = (INetFwPolicy2)Activator.CreateInstance(netFwPolicy2Type);
+                        Type netFwPolicy2Type = Type.GetTypeFromProgID("HNetCfg.FwPolicy2")!;
+                        INetFwPolicy2 firewall = (INetFwPolicy2)Activator.CreateInstance(netFwPolicy2Type)!;
                         var rules = firewall.Rules.OfType<INetFwRule>();
                         foreach (INetFwRule rule in rules)
                         {
@@ -322,7 +347,7 @@ namespace OptimateConfigurationApp
                 #endregion
                 #region registry lockdown
 
-                if (settings[(int)Options.regLockdown] == true)
+                if ((settings[(int)Options.regLockdown] == true) && (deviceType != (int)Devices.other))
                 {
                     Functions.progress(progressBar);
                     Functions.replaceText(stageText, "Locking down system via windows registry...");
@@ -333,17 +358,21 @@ namespace OptimateConfigurationApp
                     RegistryKey hkcu = Registry.CurrentUser;
                     RegistryKey hklm = Registry.LocalMachine;
 
+                    string currentVersion = @"SOFTWARE\Microsoft\Windows\CurrentVersion\";
+
                     string[] registries = [
-                        @"SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer", // 0
-                        @"SOFTWARE\Microsoft\Windows\CurrentVersion\Search",    // 1
-                        @"SOFTWARE\Microsoft\Windows\CurrentVersion\ContentDeliveryManager",    // 2
-                        @"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced",     // 3
-                        @"SOFTWARE\Microsoft\Windows\CurrentVersion\PushNotifications",     // 4
-                        @"OFTWARE\Microsoft\PolicyManager\default\LockDown\AllowEdgeSwipe", // hklm
+                        @$"{currentVersion}Policies\Explorer", // 0
+                        @$"{currentVersion}Search",    // 1
+                        @$"{currentVersion}ContentDeliveryManager",    // 2
+                        @$"{currentVersion}Explorer\Advanced",     // 3
+                        @$"{currentVersion}PushNotifications",     // 4
+                        @"SOFTWARE\Microsoft\PolicyManager\default\LockDown\AllowEdgeSwipe",    // hklm
                         @"SOFTWARE\Policies\Microsoft\Windows\Explorer",    // 6
-                        @"SOFTWARE\Microsoft\Windows\CurrentVersion\Authentication\LogonUI",    // 7
+                        @$"{currentVersion}Authentication\LogonUI",    // 7
                         @"Control Panel\Desktop",   // 8
-                        @"SOFTWARE\Microsoft\Windows\CurrentVersion\AutoRotation"   // hklm // tablet
+                        @$"{currentVersion}AutoRotation",   // hklm // tablet
+                        @"Control Panel\Accessibility\",    // 10
+                        @"Control Panel\Accessibility\Keyboard Response"    // 11
                     ];
 
                     Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, registries[0], "NoWinKeys", 1, true, RegistryValueKind.DWord, true));
@@ -356,11 +385,19 @@ namespace OptimateConfigurationApp
                     Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, registries[3], "ShowCortanaButton", 0, true, RegistryValueKind.DWord, true));
                     Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, registries[3], "DontPrettyPath", 1, true, RegistryValueKind.DWord, true));
                     Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, registries[4], "ToastEnabled", 0, true, RegistryValueKind.DWord, true));
+                    Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, registries[4], "LockScreenToastEnabled", 0, true, RegistryValueKind.DWord, true));
                     Functions.newLine(outputText, Functions.RegEdit.modifyItem(hklm, registries[5], "value", 0, true, RegistryValueKind.DWord, true));
                     Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, registries[6], "DisableNotificationCenter", 1, true, RegistryValueKind.DWord, true));
                     Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, registries[7], "ShowTabletKeyboard", 0, true, RegistryValueKind.DWord, true));
                     Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, registries[8], "TouchGestureSetting", 0, true, RegistryValueKind.DWord, true));
-                    
+                    Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, registries[8], "ScreenSaveActive", "0", true, RegistryValueKind.String, true));
+                    Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, Path.Combine(registries[10], "StickyKeys"), "Flags", "506", true, RegistryValueKind.String, true));
+                    Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, Path.Combine(registries[10], "ToggleKeys"), "Flags", "58", true, RegistryValueKind.String, true));
+                    Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, Path.Combine(registries[10], "MouseKeys"), "Flags", "0", true, RegistryValueKind.String, true));
+                    Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, Path.Combine(registries[10], "HighContrast"), "Flags", "0", true, RegistryValueKind.String, true));
+                    Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, registries[11], "Flags", "122", true, RegistryValueKind.String, true));
+                    Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, registries[11], "BounceTime", "0", true, RegistryValueKind.String, true));
+
                     if (deviceType == (int)Devices.tablet)
                     {
                         Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, registries[9], "Enable", 0, true, RegistryValueKind.DWord, true));
@@ -372,7 +409,7 @@ namespace OptimateConfigurationApp
                 #endregion
                 #region registry customizations
 
-                if (settings[(int)Options.regCustom] == true)
+                if ((settings[(int)Options.regCustom] == true) && (deviceType != (int)Devices.other))
                 {
                     Functions.progress(progressBar);
                     Functions.replaceText(stageText, "Customizing system via windows registry...");
@@ -380,10 +417,12 @@ namespace OptimateConfigurationApp
                     RegistryKey hkcu = Registry.CurrentUser;
                     RegistryKey hklm = Registry.LocalMachine;
 
+                    string currentVersion = @"SOFTWARE\Microsoft\Windows\CurrentVersion\";
+
                     string[] registries = [
-                        @"SOFTWARE\Microsoft\Windows\CurrentVersion\Themes\Personalize",
-                        @"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Accent",
-                        @"SOFTWARE\Microsoft\Windows\CurrentVersion\PersonalizationCSP",
+                        @$"{currentVersion}Themes\Personalize",
+                        @$"{currentVersion}Explorer\Accent",
+                        @$"{currentVersion}PersonalizationCSP",
                         @"Control Panel\Desktop"
                     ];
 
@@ -416,39 +455,157 @@ namespace OptimateConfigurationApp
                 }
 
                 #endregion
+                #region disable write caching
+
+                if (settings[(int)Options.writeCache])
+                {
+                    Functions.replaceText(stageText, "Disabling Write Caching...");
+                    Functions.progress(progressBar);
+
+                    string mainPath = @"SYSTEM\CurrentControlSet\Enum";
+                    string[] regPaths = [
+                        @$"{mainPath}\SCSI",
+                        @$"{mainPath}\IDE",
+                        @$"{mainPath}\USBSTOR",
+                        @$"{mainPath}\PCI",
+                        @$"{mainPath}\SATA"
+                    ];
+
+                    try
+                    {
+                        foreach (string regPath in regPaths)
+                        {
+                            using RegistryKey scsiKey = Registry.LocalMachine.OpenSubKey(regPath)!;
+                            if (scsiKey != null)
+                            {
+                                foreach (string diskKey in scsiKey.GetSubKeyNames())
+                                {
+                                    using RegistryKey deviceKey = scsiKey.OpenSubKey(diskKey)!;
+                                    if (deviceKey != null)
+                                    {
+                                        foreach (string deviceSubkey in deviceKey.GetSubKeyNames())
+                                        {
+                                            string path = $@"{regPath}\{diskKey}\{deviceSubkey}\Device Parameters\Disk";
+                                            RegistryKey hklm = Registry.LocalMachine;
+                                            string output = Functions.RegEdit.modifyItem(Registry.LocalMachine, path, "UserWriteCacheSetting", 0, true, RegistryValueKind.DWord, true);
+                                            Functions.newLine(outputText, output);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        Functions.newLine(outputText, $"Error while disabling write cache on a drive: {ex}");
+                    }
+                }
+
+                #endregion
 
                 #endregion
 
                 #region set identity
 
-                #region computer name
+                //#region computer name
+                //
+                //if (identity[(int)Identification.serialNumber])
+                //{
+                //    Functions.progress(progressBar);
+                //    Functions.replaceText(stageText, "");
+                //    Functions.newLine(outputText, "");
+                //}
+                //
+                //#endregion
+                //#region set static ip
+                //
+                //if (identity[(int)Identification.deviceIP])
+                //{
+                //    Functions.progress(progressBar);
+                //    Functions.replaceText(stageText, "Setting static IP address...");
+                //    try
+                //    {
+                //
+                //    }
+                //    catch (Exception ex)
+                //    {
+                //        Functions.newLine(outputText, $"Error encountered while setting static IP address: {ex}", true);
+                //    }
+                //    Functions.newLine(outputText, "");
+                //}
+                //
+                //#endregion
+                #region set region
 
-                Functions.progress(progressBar);
-                Functions.replaceText(stageText, "");
+                Functions.replaceText(stageText, "Configuring device region information...");
 
-                #endregion
-                #region set static ip
+                if (identity[(int)Identification.locale] && !string.IsNullOrWhiteSpace(locale))
+                {
+                    Functions.progress(progressBar);
+                    try
+                    {
+                        IntPtr result = setlocale(LC_ALL, locale);
 
-                Functions.progress(progressBar);
-                Functions.replaceText(stageText, "");
+                        if (result != IntPtr.Zero)
+                        {
+                            Functions.newLine(outputText, $"Locale set to {locale}.");
+                        }
+                        else
+                        {
+                            Functions.newLine(outputText, "Unknown error while setting locale. Configure manually.", true);
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        Functions.newLine(outputText, $"Error encountered while setting locale: {ex}", true);
+                    }
+                }
 
-                #endregion
-                #region set locale & region
+                if (identity[(int)Identification.timezone] && !string.IsNullOrWhiteSpace(timezone))
+                {
+                    Functions.progress(progressBar);
+                    try
+                    {
+                        TimeZoneInfo tzi = TimeZoneInfo.FindSystemTimeZoneById(timezone);
+                        TIME_ZONE_INFORMATION tzInfo = new TIME_ZONE_INFORMATION
+                        {
+                            Bias = (int)tzi.BaseUtcOffset.TotalMinutes,
+                            StandardName = tzi.StandardName,
+                            StandardDate = new SYSTEMTIME(),
+                            StandardBias = 0,
+                            DaylightName = tzi.DaylightName,
+                            DaylightDate = new SYSTEMTIME(),
+                            DaylightBias = -60
+                        };
+                        bool result = setTimeZone(ref tzInfo);
+                        if (result)
+                        {
+                            Functions.newLine(outputText, $"Timezone changed to {timezone}");
+                        }
+                        else
+                        {
+                            Functions.newLine(outputText, "Unknown error while setting timezone. Configure manually.", true);
+                        }
+                    }
+                    catch(Exception ex)
+                    {
+                        Functions.newLine(outputText, $"Error encountered while setting timezone: {ex}", true);
+                    }
+                }
 
-                Functions.progress(progressBar);
-                Functions.replaceText(stageText, "");
-
-                #endregion
-                #region set timezone
-
-                Functions.progress(progressBar);
-                Functions.replaceText(stageText, "");
-
-                #endregion
-                #region set geoid
-
-                Functions.progress(progressBar);
-                Functions.replaceText(stageText, "");
+                if (identity[(int)Identification.geoID])
+                {
+                    Functions.progress(progressBar);
+                    try
+                    {
+                        if (geoID != null) { setGeoID((int)geoID!); }
+                        Functions.newLine(outputText, $"Set device GeoID to {geoID}");
+                    }
+                    catch (Exception ex)
+                    {
+                        Functions.newLine(outputText, $"Error encountered while setting GeoID: {ex}", true);
+                    }
+                }
 
                 #endregion
 
@@ -463,8 +620,6 @@ namespace OptimateConfigurationApp
             });
 
             // Functions.psCommand($"Set-Timezone -Id \"{timezone}\"");
-            // also disable sticky keys, filter keys, etc.
-            // disable write caching
         }
     }
 }
