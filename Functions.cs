@@ -8,8 +8,8 @@ namespace OptimateConfigurationApp
 {
     public class Functions
     {
-        private static readonly Font normal = new Font("Segoe UI", 9, FontStyle.Regular);
-        private static readonly Font bad = new Font("Segoe UI", 9, FontStyle.Bold);
+        private static readonly Font normal = new("Segoe UI", 9, FontStyle.Regular);
+        private static readonly Font bad = new("Segoe UI", 9, FontStyle.Bold);
         public static void replaceText(RichTextBox textBox, string line)
         {
             if (textBox.InvokeRequired)
@@ -174,7 +174,7 @@ namespace OptimateConfigurationApp
                 return $"An unknown error occurred while attmpting to create the shortcut:{Environment.NewLine} | {srcPath} | {srcName} | {Environment.NewLine} | {dstPath} | {dstName} | {Environment.NewLine} | {ex} | ";
             }
         }
-        public static string installMsi(string appName, string msiName, string appDirectory, string arguments, bool installApp)
+        public static string installMsi(string appName, string msiName, string appDirectory, string arguments)
         {
             string msiLocation = Directory.GetCurrentDirectory();
             string fullInstallPath = System.IO.Path.Combine(appDirectory, appName);
@@ -304,57 +304,58 @@ namespace OptimateConfigurationApp
                 throw new Exception(errors);
             }
         }
-        public static string pinToTaskbar(string filePath, bool pin = true)
-        {
-            if (!System.IO.File.Exists(filePath))
-            {
-                string home = Directory.GetCurrentDirectory();
-                string exe = "syspin.exe";
-                string[] paths = Directory.GetFiles(home, exe);
-                string exePath = paths[0];
-                string args = "";
-                if (pin)
-                {
-                    args= "c:5386"; // pin to taskbar
-                }
-                else
-                {
-                    args = "c:5387"; // unpin from taskbar
-                }
-                ProcessStartInfo cmd = new()
-                {
-                    FileName = "cmd",
-                    Arguments = $"{exePath} \"{filePath}\" {args}",
-                    RedirectStandardOutput = true,
-                    RedirectStandardError = true,
-                    UseShellExecute = false,
-                    CreateNoWindow = true
-                };
-                using Process process = Process.Start(cmd)!;
-                process.WaitForExit();
-                string output = process.StandardOutput.ReadToEnd();
-                string errors = process.StandardError.ReadToEnd();
-                Console.WriteLine(output);
-                Console.WriteLine(errors);
-                if (errors == null)
-                {
-                    return output;
-                }
-                else
-                {
-                    throw new Exception(errors);
-                }
-            }
-            else
-            {
-                throw new FileNotFoundException($"Pin of item at {filePath} failed.");
-            }
-        }
+        //pinToTaskbar function. unused.
+        //public static string pinToTaskbar(string filePath, bool pin = true)
+        //{
+        //    if (!System.IO.File.Exists(filePath))
+        //    {
+        //        string home = Directory.GetCurrentDirectory();
+        //        string exe = "syspin.exe";
+        //        string[] paths = Directory.GetFiles(home, exe);
+        //        string exePath = paths[0];
+        //        string args;
+        //        if (pin)
+        //        {
+        //            args= "c:5386"; // pin to taskbar
+        //        }
+        //        else
+        //        {
+        //            args = "c:5387"; // unpin from taskbar
+        //        }
+        //        ProcessStartInfo cmd = new()
+        //        {
+        //            FileName = "cmd",
+        //            Arguments = $"{exePath} \"{filePath}\" {args}",
+        //            RedirectStandardOutput = true,
+        //            RedirectStandardError = true,
+        //            UseShellExecute = false,
+        //            CreateNoWindow = true
+        //        };
+        //        using Process process = Process.Start(cmd)!;
+        //        process.WaitForExit();
+        //        string output = process.StandardOutput.ReadToEnd();
+        //        string errors = process.StandardError.ReadToEnd();
+        //        Console.WriteLine(output);
+        //        Console.WriteLine(errors);
+        //        if (errors == null)
+        //        {
+        //            return output;
+        //        }
+        //        else
+        //        {
+        //            throw new Exception(errors);
+        //        }
+        //    }
+        //    else
+        //    {
+        //        throw new FileNotFoundException($"Pin of item at {filePath} failed.");
+        //    }
+        //}
         [DllImport("shlwapi.dll", CharSet = CharSet.Unicode, SetLastError = true)]
         private static extern int SHLoadIndirectString(string pszSource, StringBuilder pszOutBuf, int cchOutBuf, IntPtr pvReserved);
         public static string ResolveIndirectString(string resourceIdentifier)
         {
-            StringBuilder result = new StringBuilder(256);
+            StringBuilder result = new(256);
             int hr = SHLoadIndirectString(resourceIdentifier, result, result.Capacity, IntPtr.Zero);
 
             if (hr != 0)

@@ -131,7 +131,6 @@
         #endregion
         private Run _run;
         public ProgressBar progressBar;
-        private Label progresslabel;
         private Button expand;
         private Label outputlog;
         public RichTextBox outputText;

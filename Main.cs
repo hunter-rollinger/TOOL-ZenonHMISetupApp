@@ -4,8 +4,8 @@ namespace OptimateConfigurationApp
     {
         public string titleBarText = "Optimate Configuration Tool";
         public bool[] identity = new bool[6];
-        public bool[] settings = new bool[8];
-        public bool[] progs = new bool[6];
+        public bool[] settings = new bool[9];
+        public bool[] progs = new bool[7];
         [MTAThread]
         internal static void Main()
         {
@@ -87,7 +87,7 @@ namespace OptimateConfigurationApp
 
                                     // OPTIONS
                                     section = Array.FindIndex(cfgFile, z => z.Contains("options"));
-                                    for (int x = 1; x < 9; x++)
+                                    for (int x = 1; x < 10; x++)
                                     {
                                         tmpS = cfgFile[section + x].Split('=').Last() ?? bool.FalseString;
                                         try { tmpB = bool.Parse(tmpS); } catch { tmpB = false; }
@@ -97,7 +97,14 @@ namespace OptimateConfigurationApp
 
                                     // APPLICATIONS
                                     section = Array.FindIndex(cfgFile, z => z.Contains("applications"));
-                                    for (int x = 1; x < 7; x++)
+
+                                    tmpS = cfgFile[section + 1].Split('=').Last() ?? bool.FalseString;
+                                    try { tmpB = bool.Parse(tmpS); } catch { tmpB = false; }
+                                    run.progs[0] = tmpB;
+                                    run.progs[1] = tmpB;
+                                    if (tmpB) { config.totalTrue += 2; }
+
+                                    for (int x = 2; x < 7; x++)
                                     {
                                         tmpS = cfgFile[section + x].Split('=').Last() ?? bool.FalseString;
                                         try { tmpB = bool.Parse(tmpS); } catch { tmpB = false; }
