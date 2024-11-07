@@ -3,9 +3,9 @@ namespace OptimateConfigurationApp
     public class Run
     {
         public string titleBarText = "Optimate Configuration Tool";
-        public bool[] identity = new bool[7];
+        public bool[] identity = new bool[6];
         public bool[] settings = new bool[9];
-        public bool[] progs = new bool[7];
+        public bool[] progs = new bool[7];      // zenon & update are 0 & 1 (scroll to line 104 & 105)
         [MTAThread]
         internal static void Main()
         {
@@ -57,7 +57,7 @@ namespace OptimateConfigurationApp
 
                                     tmpI = (int)Identification.customer;
                                     string customerName = cfgFile[section + tmpI].Split('=').Last() ?? string.Empty;
-                                    if (!string.IsNullOrEmpty(customerName))
+                                    if (!string.IsNullOrWhiteSpace(customerName))
                                     {
                                         run.titleBarText = string.Concat(run.titleBarText, " : ", customerName);
                                         run.identity[tmpI] = true;
@@ -65,19 +65,20 @@ namespace OptimateConfigurationApp
 
                                     tmpI = (int)Identification.serialNumber;
                                     config.serialNumber = cfgFile[section + tmpI].Split('=').Last() ?? string.Empty;
-                                    if (string.IsNullOrEmpty(config.serialNumber)) { run.identity[tmpI] = false; } else { run.identity[tmpI] = true; }
+                                    if (string.IsNullOrWhiteSpace(config.serialNumber)) { run.identity[tmpI] = false; } else { run.identity[tmpI] = true; }
 
                                     tmpI = (int)Identification.deviceIP;
                                     config.deviceIP = cfgFile[section + tmpI].Split('=').Last() ?? string.Empty;
-                                    if (string.IsNullOrEmpty(config.deviceIP)) { run.identity[tmpI] = false; } else { run.identity[tmpI] = true; }
+                                    config.subnetMask = cfgFile[section + tmpI + 1].Split('=').Last() ?? string.Empty;
+                                    if (string.IsNullOrWhiteSpace(config.deviceIP) && string.IsNullOrWhiteSpace(config.subnetMask)) { run.identity[tmpI] = false; } else { run.identity[tmpI] = true; }
 
                                     tmpI = (int)Identification.locale;
                                     config.locale = cfgFile[section + tmpI].Split('=').Last() ?? string.Empty;
-                                    if (string.IsNullOrEmpty(config.locale)) { run.identity[tmpI] = false; } else { run.identity[tmpI] = true; }
+                                    if (string.IsNullOrWhiteSpace(config.locale)) { run.identity[tmpI] = false; } else { run.identity[tmpI] = true; }
 
                                     tmpI = (int)Identification.timezone;
                                     config.timezone = cfgFile[section + tmpI].Split('=').Last() ?? string.Empty;
-                                    if (string.IsNullOrEmpty(config.timezone)) { run.identity[tmpI] = false; } else { run.identity[tmpI] = true; }
+                                    if (string.IsNullOrWhiteSpace(config.timezone)) { run.identity[tmpI] = false; } else { run.identity[tmpI] = true; }
 
                                     tmpI = (int)Identification.geoID;
                                     try { config.geoID = int.Parse(cfgFile[section + tmpI].Split('=').Last()); } catch { config.geoID = 0; }

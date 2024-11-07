@@ -1,4 +1,5 @@
 ﻿using System.IO.Compression;
+using System.Net.NetworkInformation;
 using System.Runtime.InteropServices;
 using Microsoft.Win32;
 using NetFwTypeLib;
@@ -6,7 +7,7 @@ using NetFwTypeLib;
 namespace OptimateConfigurationApp
 {
     public enum Devices { invalid, hmi, tablet, other };
-    public enum Identification { customer, serialNumber, deviceIP, subnetMask, locale, timezone, geoID };
+    public enum Identification { customer, serialNumber, deviceIP, locale, timezone, geoID };
     public enum Options { fonts, firewall, powerPlan, clearDesktop, autostartZenon, shortcuts, regLockdown, regCustom, writeCache};
     public enum Applications { zenon, zenonUpdate, adobe, vnc, windirstat, aipscan, wireshark };
 
@@ -26,6 +27,7 @@ namespace OptimateConfigurationApp
         
         public int deviceType;
         public string? deviceIP;
+        public string? subnetMask;
         public string? serialNumber;
         public string? locale;
         public string? timezone;
@@ -89,6 +91,82 @@ namespace OptimateConfigurationApp
         {
             return Task.Run(() =>
             {
+                // identity pt1
+                #region set region
+
+                Functions.replaceText(stageText, "Configuring device region information...");
+
+                if (identity[(int)Identification.locale] && !string.IsNullOrWhiteSpace(locale))
+                {
+                    Functions.progress(progressBar);
+                    try
+                    {
+                        IntPtr result = setlocale(LC_ALL, locale);
+
+                        if (result != IntPtr.Zero)
+                        {
+                            Functions.newLine(outputText, $"Locale set to {locale}.");
+                        }
+                        else
+                        {
+                            Functions.newLine(outputText, "Unknown error while setting locale. Configure manually.", true);
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        Functions.newLine(outputText, $"Error encountered while setting locale: {ex}", true);
+                    }
+                }
+
+                if (identity[(int)Identification.timezone] && !string.IsNullOrWhiteSpace(timezone))
+                {
+                    Functions.progress(progressBar);
+                    try
+                    {
+                        TimeZoneInfo tzi = TimeZoneInfo.FindSystemTimeZoneById(timezone);
+                        TIME_ZONE_INFORMATION tzInfo = new()
+                        {
+                            Bias = (int)tzi.BaseUtcOffset.TotalMinutes,
+                            StandardName = tzi.StandardName,
+                            StandardDate = new SYSTEMTIME(),
+                            StandardBias = 0,
+                            DaylightName = tzi.DaylightName,
+                            DaylightDate = new SYSTEMTIME(),
+                            DaylightBias = -60
+                        };
+                        bool result = setTimeZone(ref tzInfo);
+                        if (result)
+                        {
+                            Functions.newLine(outputText, $"Timezone changed to {timezone}");
+                        }
+                        else
+                        {
+                            Functions.newLine(outputText, "Unknown error while setting timezone. Configure manually.", true);
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        Functions.newLine(outputText, $"Error encountered while setting timezone: {ex}", true);
+                    }
+                }
+
+                if (identity[(int)Identification.geoID])
+                {
+                    Functions.progress(progressBar);
+                    try
+                    {
+                        if (geoID != null) { setGeoID((int)geoID!); }
+                        Functions.newLine(outputText, $"Set device GeoID to {geoID}");
+                    }
+                    catch (Exception ex)
+                    {
+                        Functions.newLine(outputText, $"Error encountered while setting GeoID: {ex}", true);
+                    }
+                }
+
+                #endregion
+
+                // install apps
                 #region install applications
 
                 for (int i = 0; i < programs.Length; i++)
@@ -106,8 +184,7 @@ namespace OptimateConfigurationApp
 
                 #endregion
 
-                #region configure options
-
+                // configuration options
                 #region fonts
 
                 if (settings[(int)Options.fonts] == true)
@@ -240,14 +317,17 @@ namespace OptimateConfigurationApp
                     string[] desktop = Directory.GetFiles(path);
                     foreach (string file in desktop)
                     {
-                        string ext = Path.GetExtension(file);
-                        if (ext == string.Empty)
+                        if (!file.Contains("desktop.ini"))
                         {
-                            File.Delete(file);
-                        }
-                        else
-                        {
-                            Directory.Delete(file, true);
+                            string ext = Path.GetExtension(file);
+                            if (ext == string.Empty)
+                            {
+                                File.Delete(file);
+                            }
+                            else
+                            {
+                                Directory.Delete(file, true);
+                            }
                         }
                     }
                     desktop = Directory.GetFiles(path);
@@ -503,123 +583,127 @@ namespace OptimateConfigurationApp
 
                 #endregion
 
-                #endregion
-
-                #region set identity
-
-                //#region computer name
-                //
-                //if (identity[(int)Identification.serialNumber])
-                //{
-                //    Functions.progress(progressBar);
-                //    Functions.replaceText(stageText, "");
-                //    Functions.newLine(outputText, "");
-                //}
-                //
-                //#endregion
-                //#region set static ip
-                //
-                //if (identity[(int)Identification.deviceIP])
-                //{
-                //    Functions.progress(progressBar);
-                //    Functions.replaceText(stageText, "Setting static IP address...");
-                //    try
-                //    {
-                //
-                //    }
-                //    catch (Exception ex)
-                //    {
-                //        Functions.newLine(outputText, $"Error encountered while setting static IP address: {ex}", true);
-                //    }
-                //    Functions.newLine(outputText, "");
-                //}
-                //
-                //#endregion
-                #region set region
-
-                Functions.replaceText(stageText, "Configuring device region information...");
-
-                if (identity[(int)Identification.locale] && !string.IsNullOrWhiteSpace(locale))
+                // identity pt2
+                #region computer name
+                
+                if (identity[(int)Identification.serialNumber])
                 {
                     Functions.progress(progressBar);
+                    Functions.replaceText(stageText, "Setting device name and description...");
                     try
                     {
-                        IntPtr result = setlocale(LC_ALL, locale);
+                        if (deviceType != (int)Devices.other)
+                        {
+                            string psPath = @"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe";
+                            string oldName = "";
+                            string newName = "";
+                            string oldDesc = "";
+                            if (deviceType == (int)Devices.tablet) { newName = $"{serialNumber}-TABLET"; }
+                            else if (deviceType == (int)Devices.hmi) { newName = $"{serialNumber}-HMI"; }
 
-                        if (result != IntPtr.Zero)
-                        {
-                            Functions.newLine(outputText, $"Locale set to {locale}.");
-                        }
-                        else
-                        {
-                            Functions.newLine(outputText, "Unknown error while setting locale. Configure manually.", true);
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        Functions.newLine(outputText, $"Error encountered while setting locale: {ex}", true);
-                    }
-                }
+                            oldName = Functions.cmdExecute(psPath, "(Get-WmiObject -Class Win32_ComputerSystem).Name");
+                            oldDesc = Functions.cmdExecute(psPath, "(Get-WmiObject -Class Win32_ComputerSystem).Description");
+                            string newDesc = $"{oldName} | {oldDesc}";
 
-                if (identity[(int)Identification.timezone] && !string.IsNullOrWhiteSpace(timezone))
-                {
-                    Functions.progress(progressBar);
-                    try
-                    {
-                        TimeZoneInfo tzi = TimeZoneInfo.FindSystemTimeZoneById(timezone);
-                        TIME_ZONE_INFORMATION tzInfo = new TIME_ZONE_INFORMATION
-                        {
-                            Bias = (int)tzi.BaseUtcOffset.TotalMinutes,
-                            StandardName = tzi.StandardName,
-                            StandardDate = new SYSTEMTIME(),
-                            StandardBias = 0,
-                            DaylightName = tzi.DaylightName,
-                            DaylightDate = new SYSTEMTIME(),
-                            DaylightBias = -60
-                        };
-                        bool result = setTimeZone(ref tzInfo);
-                        if (result)
-                        {
-                            Functions.newLine(outputText, $"Timezone changed to {timezone}");
-                        }
-                        else
-                        {
-                            Functions.newLine(outputText, "Unknown error while setting timezone. Configure manually.", true);
+                            Functions.cmdExecute(psPath, $"Rename-Computer -NewName {newName} -Force");
+                            Functions.cmdExecute(psPath, $"net config server /srvcomment:{newDesc}");
+                            Functions.newLine(outputText, $"Old Computer Name: {oldName}");
+                            Functions.newLine(outputText, $"New Computer Name: {newName}");
+                            Functions.newLine(outputText, $"Old Computer Description: {oldDesc}");
+                            Functions.newLine(outputText, $"New Computer Description: {newDesc}");
                         }
                     }
                     catch(Exception ex)
                     {
-                        Functions.newLine(outputText, $"Error encountered while setting timezone: {ex}", true);
+                        Functions.newLine(outputText, $"Error encountered while setting device name: {ex}", true);
                     }
                 }
-
-                if (identity[(int)Identification.geoID])
+                
+                #endregion
+                #region set static ip
+                
+                if (identity[(int)Identification.deviceIP])
                 {
                     Functions.progress(progressBar);
+                    Functions.replaceText(stageText, "Setting static IP address...");
                     try
                     {
-                        if (geoID != null) { setGeoID((int)geoID!); }
-                        Functions.newLine(outputText, $"Set device GeoID to {geoID}");
+#pragma warning disable CS8600 // Converting null literal or possible null value to non-nullable type.
+
+                        NetworkInterface active = NetworkInterface.GetAllNetworkInterfaces().FirstOrDefault
+                            (ni => ni.NetworkInterfaceType == NetworkInterfaceType.Ethernet && ni.OperationalStatus == OperationalStatus.Up);
+                        if (active != null)
+                        {
+                            string adapter = active.Name;
+                            string netsh = $"interface ip set address \"{adapter}\" static {deviceIP} {subnetMask}";
+                            string output = Functions.cmdExecute("netsh", netsh);
+                            Functions.newLine(outputText, $"{adapter} configured with static IP {deviceIP}");
+                        }
+                        else
+                        {
+                            Functions.newLine(outputText, "Unknown error retrieving network adapters. Ensure one is connected.", true);
+                        }
+
+#pragma warning restore CS8600 // Converting null literal or possible null value to non-nullable type.
                     }
                     catch (Exception ex)
                     {
-                        Functions.newLine(outputText, $"Error encountered while setting GeoID: {ex}", true);
+                        Functions.newLine(outputText, $"Error encountered while setting static IP address: {ex}", true);
                     }
                 }
-
+                
                 #endregion
 
-                #endregion
-
-                #region cleanup
+                #region cleanup & exit
 
                 Functions.progress(progressBar);
                 Functions.replaceText(stageText, "Cleaning up installation files...");
+                try
+                {
+                    string[] allowedFiles = [
+                        "adobe1001.msi", "data1.cab", "jones.pow", "logo_hmi.png", "logo_tablet.png",
+                        "syspin.exe", "uvnc1381.msi", "windirstat112.exe", "wireshark426.exe",
+                        "ZenonSetup.config", "aipscan391.exe", "fonts" // zip file and extracted folder
+                        ];
+                    string[] fileList = Directory.GetFiles(home);
+                    foreach (string file in fileList)
+                    {
+                        string tmp = file.Split('\\').Last();
+                        if (allowedFiles.Contains(file.ToLowerInvariant()))
+                        {
+                            string ext = Path.GetExtension(file);
+                            if (ext == string.Empty)
+                            {
+                                File.Delete(file);
+                            }
+                            else
+                            {
+                                Directory.Delete(file, true);
+                            }
+                        }
+                    }
+                }
+                catch(Exception ex)
+                {
+                    Functions.newLine(outputText, $"Error encountered during cleanup: {ex}", false, true);
+                }
+
+                Functions.replaceText(stageText, "Installation & Configuration Complete.");
+                var exitResult = MessageBox.Show("Installation & Configuration complete.\nExit application & Reboot?", _run.titleBarText, MessageBoxButtons.YesNo, MessageBoxIcon.Information);
+                if (exitResult == DialogResult.Yes)
+                {
+                    reboot = true;
+                    completed = true;
+                    Close();
+                }
+                else
+                {
+                    reboot = false;
+                    completed = true;
+                }
 
                 #endregion
             });
-
-            // Functions.psCommand($"Set-Timezone -Id \"{timezone}\"");
         }
     }
 }

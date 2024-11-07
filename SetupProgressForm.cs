@@ -1,8 +1,12 @@
-﻿namespace OptimateConfigurationApp
+﻿using Windows.Media.Protection;
+
+namespace OptimateConfigurationApp
 {
     public partial class SetupProgressForm : Form
     {
         private bool expanded = true;
+        private bool completed = false;
+        private bool reboot = false;
 
         public SetupProgressForm(Run run)
         {
@@ -23,7 +27,21 @@
 
         private void SetupProgressForm_Closing(object sender, FormClosingEventArgs e)
         {
-            e.Cancel = true;
+            if (completed)
+            {
+                if (reboot)
+                {
+                    Functions.exitApp(true, 0);
+                }
+                else
+                {
+                    Functions.exitApp(false, 0);
+                }
+            }
+            else
+            {
+                e.Cancel = true;
+            }
         }
 
         private void expand_Click(object sender, EventArgs e)

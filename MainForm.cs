@@ -3,7 +3,7 @@ namespace OptimateConfigurationApp
     public partial class MainForm : Form
     {
         public bool[] install = [false, false, false, false, false, false];
-        public bool[] settings = [false, false, false, false, false, false, false, false];
+        public bool[] settings = [false, false, false, false, false, false, false, false, false];
         public bool[] identity = [false, false, false, false, false, false];
         public int installSelection;
         public MainForm(Run run, MainForm main = null!)
