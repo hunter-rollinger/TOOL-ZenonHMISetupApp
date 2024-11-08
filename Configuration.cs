@@ -13,8 +13,6 @@ namespace OptimateConfigurationApp
 
     partial class SetupProgressForm
     {
-        #region variable declaration
-
         static readonly string[] installerText = [
             "Installing Zenon Service Engine...",
             "Applying Zenon Build Update...",
@@ -34,29 +32,18 @@ namespace OptimateConfigurationApp
         public int? geoID;
         public bool testRun;
         public int totalTrue;
+        public string zenonConfig;
 
         static readonly string home = Directory.GetCurrentDirectory();
-
-        static readonly string zenonArgs = $"/silent CDP_WORKLOADCONFIG_PATH=\"{home}\" CDP_WORKLOAD=\"JonesSetup\"";
         static readonly string zenonHome = @"C:\Program Files\COPA-DATA\zenon Software Platform 12\Engineering";
         static readonly string zenonName = "Zenrt32.exe";
-        static readonly string[][] programs = [
-            [zenonName, "SoftwarePlatform.exe", zenonHome, zenonArgs],
-            [zenonName, "BuildUpdate.exe", zenonHome, "/silent"],
-            ["AcroRd32.exe", "AcroRead.msi", @"C:\Program Files (x86)\Adobe\Reader 10.0\Reader", "/quiet"],
-            ["vncviewer.exe", "uvnc1381.msi", @"C:\Program Files\uvnc bvba\UltraVnc", "SERVERVIEWER=1 SERVICE=1 PASSWORD=\"tinman\" /quiet"],
-            ["windirstat.exe", "windirstat112.exe", @"C:\Program Files (x86)\WinDirStat", "/S"],
-            ["ipscan.exe", "aipscan391.exe", @"C:\Program Files\Angry IP Scanner", "/S"],
-            ["Wireshark.exe", "wireshark426.exe", @"C:\Program Files\Wireshark", "/S"]
-        ];
+
+        static readonly string psPath = @"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe";
+
+        #region timezone setup
 
         [DllImport("kernel32.dll", SetLastError = true)]
-        static extern bool setTimeZone([In] ref TIME_ZONE_INFORMATION lpTimeZoneInformation);
-        [DllImport("kernel32.dll", SetLastError = true)]
-        static extern bool setGeoID(int GeoId);
-        [DllImport("msvcrt.dll", SetLastError = true, CharSet = CharSet.Ansi)]
-        static extern IntPtr setlocale(int category, string locale);
-        const int LC_ALL = 0;
+        static extern bool SetTimeZoneInformation([In] ref TIME_ZONE_INFORMATION lpTimeZoneInformation);
 
         [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
         struct TIME_ZONE_INFORMATION
@@ -101,16 +88,9 @@ namespace OptimateConfigurationApp
                     Functions.progress(progressBar);
                     try
                     {
-                        IntPtr result = setlocale(LC_ALL, locale);
-
-                        if (result != IntPtr.Zero)
-                        {
-                            Functions.newLine(outputText, $"Locale set to {locale}.");
-                        }
-                        else
-                        {
-                            Functions.newLine(outputText, "Unknown error while setting locale. Configure manually.", true);
-                        }
+                        Functions.cmdExecute(psPath, $"Set-WinUILanguageOverride -Language {locale}");
+                        Functions.cmdExecute(psPath, $"Set-WinUserLanguageList -LanguageList {locale} -Force");
+                        Functions.newLine(outputText, $"Locale set to {locale}.");
                     }
                     catch (Exception ex)
                     {
@@ -134,7 +114,7 @@ namespace OptimateConfigurationApp
                             DaylightDate = new SYSTEMTIME(),
                             DaylightBias = -60
                         };
-                        bool result = setTimeZone(ref tzInfo);
+                        bool result = SetTimeZoneInformation(ref tzInfo);
                         if (result)
                         {
                             Functions.newLine(outputText, $"Timezone changed to {timezone}");
@@ -155,8 +135,8 @@ namespace OptimateConfigurationApp
                     Functions.progress(progressBar);
                     try
                     {
-                        if (geoID != null) { setGeoID((int)geoID!); }
-                        Functions.newLine(outputText, $"Set device GeoID to {geoID}");
+                        string output = Functions.cmdExecute(psPath, $"Set-WinHomeLocation -GeoId {geoID}");
+                        Functions.newLine(outputText, $"GeoID set to {geoID}");
                     }
                     catch (Exception ex)
                     {
@@ -166,8 +146,32 @@ namespace OptimateConfigurationApp
 
                 #endregion
 
-                // install apps
+                // install
                 #region install applications
+
+                string[] files = Directory.GetFiles(home, "ZenonSetup.config", SearchOption.AllDirectories);
+                if (files != null && files.Length > 0 && !string.IsNullOrWhiteSpace(files[0]))
+                {
+                    zenonConfig = files[0];
+                }
+                else
+                {
+                    install[0] = false;
+                    install[1] = false;
+                    zenonConfig = "INVALID";
+                    Functions.newLine(outputText, "Zenon Config not found. Place the config file in the program directory and retry.", true);
+                }
+
+                string zenonArgs = $"/silent CDP_WORKLOADCONFIG_PATH=\"{zenonConfig}\" CDP_WORKLOAD=\"JonesSetup\"";
+                string[][] programs = [
+                    [zenonName, "softwareplatform.exe", zenonHome, zenonArgs],
+                    ["", "buildupdate.exe", zenonHome, "/silent"],
+                    ["AcroRd32.exe", "adobe1001.msi", @"C:\Program Files (x86)\Adobe\Reader 10.0\Reader", "/quiet"],
+                    ["vncviewer.exe", "uvnc1381.msi", @"C:\Program Files\uvnc bvba\UltraVnc", "SERVERVIEWER=1 SERVICE=1 PASSWORD=\"tinman\" /quiet"],
+                    ["windirstat.exe", "windirstat112.exe", @"C:\Program Files (x86)\WinDirStat", "/S"],
+                    ["ipscan.exe", "aipscan391.exe", @"C:\Program Files\Angry IP Scanner", "/S"],
+                    ["Wireshark.exe", "wireshark426.exe", @"C:\Program Files\Wireshark", "/S"]
+                ];
 
                 for (int i = 0; i < programs.Length; i++)
                 {
@@ -184,7 +188,7 @@ namespace OptimateConfigurationApp
 
                 #endregion
 
-                // configuration options
+                // settings
                 #region fonts
 
                 if (settings[(int)Options.fonts] == true)
@@ -283,20 +287,28 @@ namespace OptimateConfigurationApp
                         if (!(result.Length == 0 || string.IsNullOrWhiteSpace(result[0])))
                         {
                             string plan = result[0];
-                            string output = Functions.cmdExecute("cmd.exe", $"/c powercfg -import \"{plan}\"");
-                            Functions.newLine(outputText, output);
-                            string guid = output.Split("GUID: ").Last();
-                            output = Functions.cmdExecute("cmd.exe", $"/c powercfg -setactive {guid}");
-                            Functions.newLine(outputText, output);
-                            output = Functions.cmdExecute("cmd.exe", "/c powercfg -getactivescheme");
-                            Functions.newLine(outputText, output);
-                            if (output.Contains(guid))
+                            string name = Path.GetFileNameWithoutExtension(plan);
+
+                            string list = Functions.cmdExecute("cmd.exe", "/c powercfg /list");
+                            if (!list.Contains(name))
                             {
-                                Functions.newLine(outputText, "Power plan installed successfully.");
+                                string output = Functions.cmdExecute("cmd.exe", $"/c powercfg -import \"{plan}\"");
+                                string guid = output.Split("GUID: ").Last();
+                                Functions.cmdExecute("cmd.exe", $"/c powercfg -setactive {guid}");
+                                output = Functions.cmdExecute("cmd.exe", "/c powercfg -getactivescheme");
+                                Functions.newLine(outputText, $"Active {output}");
+                                if (output.Contains(guid))
+                                {
+                                    Functions.newLine(outputText, "Power plan installed successfully.");
+                                }
+                                else
+                                {
+                                    Functions.newLine(outputText, "Power plan failed to install or is not active.", false, true);
+                                }
                             }
                             else
                             {
-                                Functions.newLine(outputText, "Power plan failed to install or is not active.", false, true);
+                                Functions.newLine(outputText, "Power plan already installed.");
                             }
                         }
                     }
@@ -311,33 +323,47 @@ namespace OptimateConfigurationApp
 
                 if (settings[(int)Options.clearDesktop] == true)
                 {
-                    Functions.progress(progressBar);
-                    Functions.replaceText(stageText, "Clearing the desktop...");
-                    string path = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
-                    string[] desktop = Directory.GetFiles(path);
-                    foreach (string file in desktop)
+                    try
                     {
-                        if (!file.Contains("desktop.ini"))
+                        Functions.progress(progressBar);
+                        Functions.replaceText(stageText, "Clearing the desktop...");
+                        string[] paths = [
+                            Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),
+                            Environment.GetFolderPath(Environment.SpecialFolder.CommonDesktopDirectory)
+                            ];
+
+                        foreach (string path in paths)
                         {
-                            string ext = Path.GetExtension(file);
-                            if (ext == string.Empty)
+                            string[] desktop = Directory.GetFiles(path);
+                            foreach (string file in desktop)
                             {
-                                File.Delete(file);
+                                if (!file.Contains("desktop.ini"))
+                                {
+                                    string ext = Path.GetExtension(file);
+                                    if (ext == string.Empty)
+                                    {
+                                        Directory.Delete(file, true);
+                                    }
+                                    else
+                                    {
+                                        File.Delete(file);
+                                    }
+                                }
+                            }
+                            desktop = Directory.GetFiles(path);
+                            if (desktop.Length < 3)
+                            {
+                                Functions.newLine(outputText, "Desktop cleared.");
                             }
                             else
                             {
-                                Directory.Delete(file, true);
+                                Functions.newLine(outputText, "Some items not cleared from desktop.", false, true);
                             }
                         }
                     }
-                    desktop = Directory.GetFiles(path);
-                    if (null == desktop)
+                    catch (Exception ex)
                     {
-                        Functions.newLine(outputText, "Desktop cleared.");
-                    }
-                    else
-                    {
-                        Functions.newLine(outputText, "Some items not cleared from desktop.", false, true);
+                        Functions.newLine(outputText, $"Error encountered while clearing desktop: {ex}.", true);
                     }
                 }
 
@@ -431,6 +457,7 @@ namespace OptimateConfigurationApp
                 {
                     Functions.progress(progressBar);
                     Functions.replaceText(stageText, "Locking down system via windows registry...");
+                    Functions.newLine(outputText, "Beginning registry lockdown...");
 
                     string psi = @"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe";
                     Functions.cmdExecute(psi, "Get-AppxPackage *WebExperience* | Remove-AppxPackage");  // remove widgets
@@ -455,34 +482,43 @@ namespace OptimateConfigurationApp
                         @"Control Panel\Accessibility\Keyboard Response"    // 11
                     ];
 
-                    Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, registries[0], "NoWinKeys", 1, true, RegistryValueKind.DWord, true));
-                    Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, registries[0], "NoDriveTypeAutoRun", 255, true, RegistryValueKind.DWord, true));
-                    Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, registries[1], "SearchboxTaskbarMode", 1, true, RegistryValueKind.DWord, true));
-                    Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, registries[2], "RotatingLockScreenOverlayEnabled", 0, true, RegistryValueKind.DWord, true));
-                    Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, registries[2], "RotatingLockScreenEnabled", 0, true, RegistryValueKind.DWord, true));
-                    Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, registries[3], "Hidden", 1, true, RegistryValueKind.DWord, true));
-                    Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, registries[3], "HideFileExt", 0, true, RegistryValueKind.DWord, true));
-                    Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, registries[3], "ShowCortanaButton", 0, true, RegistryValueKind.DWord, true));
-                    Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, registries[3], "DontPrettyPath", 1, true, RegistryValueKind.DWord, true));
-                    Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, registries[4], "ToastEnabled", 0, true, RegistryValueKind.DWord, true));
-                    Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, registries[4], "LockScreenToastEnabled", 0, true, RegistryValueKind.DWord, true));
-                    Functions.newLine(outputText, Functions.RegEdit.modifyItem(hklm, registries[5], "value", 0, true, RegistryValueKind.DWord, true));
-                    Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, registries[6], "DisableNotificationCenter", 1, true, RegistryValueKind.DWord, true));
-                    Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, registries[7], "ShowTabletKeyboard", 0, true, RegistryValueKind.DWord, true));
-                    Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, registries[8], "TouchGestureSetting", 0, true, RegistryValueKind.DWord, true));
-                    Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, registries[8], "ScreenSaveActive", "0", true, RegistryValueKind.String, true));
-                    Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, Path.Combine(registries[10], "StickyKeys"), "Flags", "506", true, RegistryValueKind.String, true));
-                    Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, Path.Combine(registries[10], "ToggleKeys"), "Flags", "58", true, RegistryValueKind.String, true));
-                    Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, Path.Combine(registries[10], "MouseKeys"), "Flags", "0", true, RegistryValueKind.String, true));
-                    Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, Path.Combine(registries[10], "HighContrast"), "Flags", "0", true, RegistryValueKind.String, true));
-                    Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, registries[11], "Flags", "122", true, RegistryValueKind.String, true));
-                    Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, registries[11], "BounceTime", "0", true, RegistryValueKind.String, true));
-
-                    if (deviceType == (int)Devices.tablet)
+                    try
                     {
-                        Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, registries[9], "Enable", 0, true, RegistryValueKind.DWord, true));
-                        Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, registries[3], "TaskbarAl", 0, true, RegistryValueKind.DWord, true));
-                        Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, registries[3], "TaskbarMn", 0, true, RegistryValueKind.DWord, true));
+                        Functions.RegEdit.modifyItem(hkcu, registries[0], "NoWinKeys", 1, true, RegistryValueKind.DWord, true);
+                        Functions.RegEdit.modifyItem(hkcu, registries[0], "NoDriveTypeAutoRun", 255, true, RegistryValueKind.DWord, true);
+                        Functions.RegEdit.modifyItem(hkcu, registries[1], "SearchboxTaskbarMode", 1, true, RegistryValueKind.DWord, true);
+                        Functions.RegEdit.modifyItem(hkcu, registries[2], "RotatingLockScreenOverlayEnabled", 0, true, RegistryValueKind.DWord, true);
+                        Functions.RegEdit.modifyItem(hkcu, registries[2], "RotatingLockScreenEnabled", 0, true, RegistryValueKind.DWord, true);
+                        Functions.RegEdit.modifyItem(hkcu, registries[3], "Hidden", 1, true, RegistryValueKind.DWord, true);
+                        Functions.RegEdit.modifyItem(hkcu, registries[3], "HideFileExt", 0, true, RegistryValueKind.DWord, true);
+                        Functions.RegEdit.modifyItem(hkcu, registries[3], "ShowCortanaButton", 0, true, RegistryValueKind.DWord, true);
+                        Functions.RegEdit.modifyItem(hkcu, registries[3], "DontPrettyPath", 1, true, RegistryValueKind.DWord, true);
+                        Functions.RegEdit.modifyItem(hkcu, registries[4], "ToastEnabled", 0, true, RegistryValueKind.DWord, true);
+                        Functions.RegEdit.modifyItem(hkcu, registries[4], "LockScreenToastEnabled", 0, true, RegistryValueKind.DWord, true);
+                        Functions.RegEdit.modifyItem(hklm, registries[5], "value", 0, true, RegistryValueKind.DWord, true);
+                        Functions.RegEdit.modifyItem(hkcu, registries[6], "DisableNotificationCenter", 1, true, RegistryValueKind.DWord, true);
+                        Functions.RegEdit.modifyItem(hkcu, registries[7], "ShowTabletKeyboard", 0, true, RegistryValueKind.DWord, true);
+                        Functions.RegEdit.modifyItem(hkcu, registries[8], "TouchGestureSetting", 0, true, RegistryValueKind.DWord, true);
+                        Functions.RegEdit.modifyItem(hkcu, registries[8], "ScreenSaveActive", "0", true, RegistryValueKind.String, true);
+                        Functions.RegEdit.modifyItem(hkcu, Path.Combine(registries[10], "StickyKeys"), "Flags", "506", true, RegistryValueKind.String, true);
+                        Functions.RegEdit.modifyItem(hkcu, Path.Combine(registries[10], "ToggleKeys"), "Flags", "58", true, RegistryValueKind.String, true);
+                        Functions.RegEdit.modifyItem(hkcu, Path.Combine(registries[10], "MouseKeys"), "Flags", "0", true, RegistryValueKind.String, true);
+                        Functions.RegEdit.modifyItem(hkcu, Path.Combine(registries[10], "HighContrast"), "Flags", "0", true, RegistryValueKind.String, true);
+                        Functions.RegEdit.modifyItem(hkcu, registries[11], "Flags", "122", true, RegistryValueKind.String, true);
+                        Functions.RegEdit.modifyItem(hkcu, registries[11], "BounceTime", "0", true, RegistryValueKind.String, true);
+
+                        if (deviceType == (int)Devices.tablet)
+                        {
+                            Functions.RegEdit.modifyItem(hkcu, registries[9], "Enable", 0, true, RegistryValueKind.DWord, true);
+                            Functions.RegEdit.modifyItem(hkcu, registries[3], "TaskbarAl", 0, true, RegistryValueKind.DWord, true);
+                            Functions.RegEdit.modifyItem(hkcu, registries[3], "TaskbarMn", 0, true, RegistryValueKind.DWord, true);
+                        }
+
+                        Functions.newLine(outputText, "Registry lockdown complete.");
+                    }
+                    catch(Exception ex)
+                    {
+                        Functions.newLine(outputText, $"Error while configuring registry lockdown: {ex}", false, true);
                     }
                 }
 
@@ -493,6 +529,7 @@ namespace OptimateConfigurationApp
                 {
                     Functions.progress(progressBar);
                     Functions.replaceText(stageText, "Customizing system via windows registry...");
+                    Functions.newLine(outputText, "Beginning registry customization...");
 
                     RegistryKey hkcu = Registry.CurrentUser;
                     RegistryKey hklm = Registry.LocalMachine;
@@ -509,29 +546,38 @@ namespace OptimateConfigurationApp
                     string image = "";
                     string destination = Environment.GetFolderPath(Environment.SpecialFolder.MyPictures);
 
-                    if (deviceType == (int)Devices.hmi)
+                    try
                     {
-                        string[] source = Directory.GetFiles(home, "logo_hmi.png", SearchOption.AllDirectories);
-                        if (source != null && !(string.IsNullOrWhiteSpace(source[0]))) { image = source[0]; }
-                    } 
-                    else if (deviceType == (int)Devices.tablet)
-                    {
-                        string[] source = Directory.GetFiles(home, "logo_hmi.png", SearchOption.AllDirectories);
-                        if (source != null && !(string.IsNullOrWhiteSpace(source[0]))) { image = source[0]; }
-                    }
-                    if (!string.IsNullOrWhiteSpace(image))
-                    {
-                        destination = Path.Combine(destination, image.Split("\\").Last());
-                        File.Copy(image, destination, true);
-                        Functions.newLine(outputText, Functions.RegEdit.modifyItem(hklm, registries[2], "LockScreenImagePath", destination, true, RegistryValueKind.String, true));
-                        Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, registries[3], "wallpaper", destination, true, RegistryValueKind.String, true));
-                    }
+                        if (deviceType == (int)Devices.hmi)
+                        {
+                            string[] source = Directory.GetFiles(home, "logo_hmi.png", SearchOption.AllDirectories);
+                            if (source != null && !(string.IsNullOrWhiteSpace(source[0]))) { image = source[0]; }
+                        }
+                        else if (deviceType == (int)Devices.tablet)
+                        {
+                            string[] source = Directory.GetFiles(home, "logo_hmi.png", SearchOption.AllDirectories);
+                            if (source != null && !(string.IsNullOrWhiteSpace(source[0]))) { image = source[0]; }
+                        }
+                        if (!string.IsNullOrWhiteSpace(image))
+                        {
+                            destination = Path.Combine(destination, image.Split("\\").Last());
+                            File.Copy(image, destination, true);
+                            Functions.RegEdit.modifyItem(hklm, registries[2], "LockScreenImagePath", destination, true, RegistryValueKind.String, true);
+                            Functions.RegEdit.modifyItem(hkcu, registries[3], "wallpaper", destination, true, RegistryValueKind.String, true);
+                        }
 
-                    Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, registries[0], "AppsUseLightTheme", 0, true, RegistryValueKind.DWord, true));
-                    Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, registries[0], "SystemUsesLightTheme", 0, true, RegistryValueKind.DWord, true));
-                    Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, registries[1], "AccentColor", 0xFF000000, true, RegistryValueKind.DWord, true));
-                    Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, registries[1], "AccentColorMenu", 0xFF000000, true, RegistryValueKind.DWord, true));
-                    Functions.newLine(outputText, Functions.RegEdit.modifyItem(hkcu, registries[1], "StartColorMenu", 0xFF000000, true, RegistryValueKind.DWord, true));
+                        Functions.RegEdit.modifyItem(hkcu, registries[0], "AppsUseLightTheme", 0, true, RegistryValueKind.DWord, true);
+                        Functions.RegEdit.modifyItem(hkcu, registries[0], "SystemUsesLightTheme", 0, true, RegistryValueKind.DWord, true);
+                        Functions.RegEdit.modifyItem(hkcu, registries[1], "AccentColor", 0xFF000000, true, RegistryValueKind.DWord, true);
+                        Functions.RegEdit.modifyItem(hkcu, registries[1], "AccentColorMenu", 0xFF000000, true, RegistryValueKind.DWord, true);
+                        Functions.RegEdit.modifyItem(hkcu, registries[1], "StartColorMenu", 0xFF000000, true, RegistryValueKind.DWord, true);
+
+                        Functions.newLine(outputText, "Registry customization complete.");
+                    }
+                    catch(Exception ex)
+                    {
+                        Functions.newLine(outputText, $"Error configuring registry customizations: {ex}", true);
+                    }
                 }
 
                 #endregion
@@ -555,23 +601,31 @@ namespace OptimateConfigurationApp
                     {
                         foreach (string regPath in regPaths)
                         {
-                            using RegistryKey scsiKey = Registry.LocalMachine.OpenSubKey(regPath)!;
-                            if (scsiKey != null)
+                            using RegistryKey key = Registry.LocalMachine.OpenSubKey(regPath)!;
+                            if (key != null)
                             {
-                                foreach (string diskKey in scsiKey.GetSubKeyNames())
+                                foreach (string diskKey in key.GetSubKeyNames())
                                 {
-                                    using RegistryKey deviceKey = scsiKey.OpenSubKey(diskKey)!;
+                                    using RegistryKey deviceKey = key.OpenSubKey(diskKey)!;
                                     if (deviceKey != null)
                                     {
                                         foreach (string deviceSubkey in deviceKey.GetSubKeyNames())
                                         {
                                             string path = $@"{regPath}\{diskKey}\{deviceSubkey}\Device Parameters\Disk";
                                             RegistryKey hklm = Registry.LocalMachine;
-                                            string output = Functions.RegEdit.modifyItem(Registry.LocalMachine, path, "UserWriteCacheSetting", 0, true, RegistryValueKind.DWord, true);
-                                            Functions.newLine(outputText, output);
+                                            Functions.RegEdit.modifyItem(Registry.LocalMachine, path, "UserWriteCacheSetting", 0, true, RegistryValueKind.DWord, true);
                                         }
+                                        Functions.newLine(outputText, "Write caching disabled.");
+                                    }
+                                    else
+                                    {
+                                        Functions.newLine(outputText, "Error while disabling write cache.", false, true);
                                     }
                                 }
+                            }
+                            else
+                            {
+                                Functions.newLine(outputText, "Error while disabling write cache.", false, true);
                             }
                         }
                     }
@@ -594,23 +648,32 @@ namespace OptimateConfigurationApp
                     {
                         if (deviceType != (int)Devices.other)
                         {
-                            string psPath = @"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe";
                             string oldName = "";
                             string newName = "";
                             string oldDesc = "";
                             if (deviceType == (int)Devices.tablet) { newName = $"{serialNumber}-TABLET"; }
                             else if (deviceType == (int)Devices.hmi) { newName = $"{serialNumber}-HMI"; }
-
+                            
                             oldName = Functions.cmdExecute(psPath, "(Get-WmiObject -Class Win32_ComputerSystem).Name");
                             oldDesc = Functions.cmdExecute(psPath, "(Get-WmiObject -Class Win32_ComputerSystem).Description");
-                            string newDesc = $"{oldName} | {oldDesc}";
+                            string newDesc = $"{oldName}  {oldDesc}";
 
-                            Functions.cmdExecute(psPath, $"Rename-Computer -NewName {newName} -Force");
-                            Functions.cmdExecute(psPath, $"net config server /srvcomment:{newDesc}");
-                            Functions.newLine(outputText, $"Old Computer Name: {oldName}");
-                            Functions.newLine(outputText, $"New Computer Name: {newName}");
-                            Functions.newLine(outputText, $"Old Computer Description: {oldDesc}");
-                            Functions.newLine(outputText, $"New Computer Description: {newDesc}");
+                            string newCMP = newName.Trim().ToUpperInvariant();
+                            string oldCMP = oldName.Trim().ToUpperInvariant();
+
+                            if (string.Compare(newCMP, oldCMP) != 0)
+                            {
+                                Functions.cmdExecute(psPath, $"Rename-Computer -NewName {newName} -Force");
+                                Functions.cmdExecute(psPath, $"net config server /srvcomment:{newDesc}");
+                                Functions.newLine(outputText, $"Old Computer Name: {oldName}");
+                                Functions.newLine(outputText, $"New Computer Name: {newName}");
+                                Functions.newLine(outputText, $"Old Computer Description: {oldDesc}");
+                                Functions.newLine(outputText, $"New Computer Description: {newDesc}");
+                            }
+                            else
+                            {
+                                Functions.newLine(outputText, $"Computer name already set.");
+                            }
                         }
                     }
                     catch(Exception ex)
@@ -628,8 +691,6 @@ namespace OptimateConfigurationApp
                     Functions.replaceText(stageText, "Setting static IP address...");
                     try
                     {
-#pragma warning disable CS8600 // Converting null literal or possible null value to non-nullable type.
-
                         NetworkInterface active = NetworkInterface.GetAllNetworkInterfaces().FirstOrDefault
                             (ni => ni.NetworkInterfaceType == NetworkInterfaceType.Ethernet && ni.OperationalStatus == OperationalStatus.Up);
                         if (active != null)
@@ -643,8 +704,6 @@ namespace OptimateConfigurationApp
                         {
                             Functions.newLine(outputText, "Unknown error retrieving network adapters. Ensure one is connected.", true);
                         }
-
-#pragma warning restore CS8600 // Converting null literal or possible null value to non-nullable type.
                     }
                     catch (Exception ex)
                     {
@@ -663,32 +722,38 @@ namespace OptimateConfigurationApp
                     string[] allowedFiles = [
                         "adobe1001.msi", "data1.cab", "jones.pow", "logo_hmi.png", "logo_tablet.png",
                         "syspin.exe", "uvnc1381.msi", "windirstat112.exe", "wireshark426.exe",
-                        "ZenonSetup.config", "aipscan391.exe", "fonts" // zip file and extracted folder
+                        "ZenonSetup.config", "aipscan391.exe", "fonts.zip", "fonts"
                         ];
                     string[] fileList = Directory.GetFiles(home);
                     foreach (string file in fileList)
                     {
                         string tmp = file.Split('\\').Last();
-                        if (allowedFiles.Contains(file.ToLowerInvariant()))
+                        if (allowedFiles.Contains(tmp.ToLowerInvariant()))
                         {
                             string ext = Path.GetExtension(file);
                             if (ext == string.Empty)
                             {
-                                File.Delete(file);
+                                Directory.Delete(file, true);
                             }
                             else
                             {
-                                Directory.Delete(file, true);
+                                File.Delete(file);
                             }
                         }
                     }
+                    Functions.newLine(outputText, "Installation files cleared.");
                 }
                 catch(Exception ex)
                 {
                     Functions.newLine(outputText, $"Error encountered during cleanup: {ex}", false, true);
                 }
 
+                Functions.progress(progressBar);
                 Functions.replaceText(stageText, "Installation & Configuration Complete.");
+                Functions.newLine(outputText, "Installation & Configuration Complete.");
+                Functions.newLine(outputText, "");
+                TopMost = false;
+                SendToBack();
                 var exitResult = MessageBox.Show("Installation & Configuration complete.\nExit application & Reboot?", _run.titleBarText, MessageBoxButtons.YesNo, MessageBoxIcon.Information);
                 if (exitResult == DialogResult.Yes)
                 {
@@ -707,4 +772,3 @@ namespace OptimateConfigurationApp
         }
     }
 }
-

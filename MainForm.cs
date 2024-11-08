@@ -2,7 +2,7 @@ namespace OptimateConfigurationApp
 {
     public partial class MainForm : Form
     {
-        public bool[] install = [false, false, false, false, false, false];
+        public bool[] install = [false, false, false, false, false, false, false];
         public bool[] settings = [false, false, false, false, false, false, false, false, false];
         public bool[] identity = [false, false, false, false, false, false];
         public int installSelection;
@@ -81,17 +81,17 @@ namespace OptimateConfigurationApp
 
                         if (installSelection == 1)
                         {
-                            // zenon, adobe, vnc, windirstat, ip scan, wireshark
-                            install = [true, true, true, false, false, false];
-                            // fonts, ports, power plan, desktop, autostart, shortcuts, reg lockdown, reg custom
-                            settings = [true, true, false, false, true, true, true, false];
+                            // zenon, zenon update, adobe, vnc, windirstat, ip scan, wireshark
+                            install = [true, true, true, true, false, false, false];
+                            // fonts, ports, power plan, desktop, autostart, shortcuts, reg lockdown, reg custom, write caching
+                            settings = [true, true, false, false, true, true, true, false, true];
                         }
                         else if (installSelection == 2)
                         {
-                            // zenon, adobe, vnc, windirstat, ip scan, wireshark
-                            install = [true, true, true, true, true, true];
-                            // fonts, ports, power plan, desktop, autostart, shortcuts, reg lockdown, reg custom
-                            settings = [true, true, true, true, true, true, true, true];
+                            // zenon, zenon update, adobe, vnc, windirstat, ip scan, wireshark
+                            install = [true, true, true, true, true, true, true];
+                            // fonts, ports, power plan, desktop, autostart, shortcuts, reg lockdown, reg custom, write caching
+                            settings = [true, true, true, true, true, true, true, true, true];
                         }
 
 
@@ -104,6 +104,7 @@ namespace OptimateConfigurationApp
                         if (setIP.Checked)
                         {
                             config.deviceIP = ipAddress.Text;
+                            config.subnetMask = subnetAddress.Text;
                             identity[2] = true;
                         }
                         

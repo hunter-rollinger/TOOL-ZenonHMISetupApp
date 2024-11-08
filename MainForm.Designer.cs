@@ -32,6 +32,7 @@
             Label label3;
             Label label5;
             Label label6;
+            Label label7;
             standard = new RadioButton();
             advanced = new RadioButton();
             custom = new RadioButton();
@@ -52,6 +53,7 @@
             exit = new Button();
             panel1 = new Panel();
             panel2 = new Panel();
+            subnetAddress = new TextBox();
             label1 = new Label();
             label2 = new Label();
             serialNum = new Label();
@@ -59,6 +61,7 @@
             label3 = new Label();
             label5 = new Label();
             label6 = new Label();
+            label7 = new Label();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
             SuspendLayout();
@@ -117,7 +120,7 @@
             label3.BackColor = Color.Transparent;
             label3.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label3.ForeColor = SystemColors.WindowText;
-            label3.Location = new Point(12, 226);
+            label3.Location = new Point(12, 256);
             label3.Name = "label3";
             label3.Size = new Size(65, 15);
             label3.TabIndex = 20;
@@ -129,10 +132,10 @@
             label5.BackColor = Color.Transparent;
             label5.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label5.ForeColor = SystemColors.WindowText;
-            label5.Location = new Point(12, 166);
+            label5.Location = new Point(12, 196);
             label5.Name = "label5";
             label5.Size = new Size(45, 15);
-            label5.TabIndex = 14;
+            label5.TabIndex = 99;
             label5.Text = "Locale:";
             // 
             // label6
@@ -141,7 +144,7 @@
             label6.BackColor = Color.Transparent;
             label6.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label6.ForeColor = SystemColors.WindowText;
-            label6.Location = new Point(12, 196);
+            label6.Location = new Point(12, 226);
             label6.Name = "label6";
             label6.Size = new Size(46, 15);
             label6.TabIndex = 17;
@@ -195,7 +198,7 @@
             // continueButton
             // 
             continueButton.Enabled = false;
-            continueButton.Location = new Point(245, 273);
+            continueButton.Location = new Point(245, 303);
             continueButton.Name = "continueButton";
             continueButton.Size = new Size(70, 24);
             continueButton.TabIndex = 24;
@@ -251,7 +254,7 @@
             ipAddress.MaxLength = 15;
             ipAddress.Name = "ipAddress";
             ipAddress.PlaceholderText = "192.168.1.241";
-            ipAddress.Size = new Size(80, 23);
+            ipAddress.Size = new Size(90, 23);
             ipAddress.TabIndex = 12;
             // 
             // setIP
@@ -259,7 +262,7 @@
             setIP.AutoSize = true;
             setIP.Checked = true;
             setIP.CheckState = CheckState.Checked;
-            setIP.Location = new Point(172, 134);
+            setIP.Location = new Point(182, 134);
             setIP.Name = "setIP";
             setIP.Size = new Size(92, 19);
             setIP.TabIndex = 13;
@@ -289,7 +292,7 @@
             // 
             // timezone
             // 
-            timezone.Location = new Point(15, 244);
+            timezone.Location = new Point(15, 274);
             timezone.MaxLength = 15;
             timezone.Name = "timezone";
             timezone.PlaceholderText = "Eastern Standard Time";
@@ -301,7 +304,7 @@
             setTimezone.AutoSize = true;
             setTimezone.Checked = true;
             setTimezone.CheckState = CheckState.Checked;
-            setTimezone.Location = new Point(81, 224);
+            setTimezone.Location = new Point(81, 254);
             setTimezone.Name = "setTimezone";
             setTimezone.Size = new Size(101, 19);
             setTimezone.TabIndex = 21;
@@ -310,7 +313,7 @@
             // 
             // locale
             // 
-            locale.Location = new Point(63, 162);
+            locale.Location = new Point(63, 192);
             locale.MaxLength = 15;
             locale.Name = "locale";
             locale.PlaceholderText = "en-US";
@@ -322,7 +325,7 @@
             setLocale.AutoSize = true;
             setLocale.Checked = true;
             setLocale.CheckState = CheckState.Checked;
-            setLocale.Location = new Point(114, 164);
+            setLocale.Location = new Point(114, 194);
             setLocale.Name = "setLocale";
             setLocale.Size = new Size(84, 19);
             setLocale.TabIndex = 16;
@@ -334,7 +337,7 @@
             setGeoID.AutoSize = true;
             setGeoID.Checked = true;
             setGeoID.CheckState = CheckState.Checked;
-            setGeoID.Location = new Point(135, 194);
+            setGeoID.Location = new Point(135, 224);
             setGeoID.Name = "setGeoID";
             setGeoID.Size = new Size(82, 19);
             setGeoID.TabIndex = 19;
@@ -343,7 +346,7 @@
             // 
             // geoID
             // 
-            geoID.Location = new Point(64, 192);
+            geoID.Location = new Point(64, 222);
             geoID.MaxLength = 15;
             geoID.Name = "geoID";
             geoID.PlaceholderText = "244";
@@ -352,7 +355,7 @@
             // 
             // exit
             // 
-            exit.Location = new Point(15, 273);
+            exit.Location = new Point(15, 303);
             exit.Name = "exit";
             exit.Size = new Size(70, 24);
             exit.TabIndex = 23;
@@ -386,13 +389,36 @@
             panel2.TabIndex = 4;
             panel2.TabStop = true;
             // 
+            // subnetAddress
+            // 
+            subnetAddress.Location = new Point(116, 162);
+            subnetAddress.MaxLength = 15;
+            subnetAddress.Name = "subnetAddress";
+            subnetAddress.PlaceholderText = "255.255.255.0";
+            subnetAddress.Size = new Size(90, 23);
+            subnetAddress.TabIndex = 14;
+            // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.BackColor = Color.Transparent;
+            label7.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label7.ForeColor = SystemColors.WindowText;
+            label7.Location = new Point(12, 166);
+            label7.Name = "label7";
+            label7.Size = new Size(97, 15);
+            label7.TabIndex = 25;
+            label7.Text = "Subnet Address:";
+            // 
             // MainForm
             // 
             AcceptButton = continueButton;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.Control;
-            ClientSize = new Size(329, 306);
+            ClientSize = new Size(329, 336);
+            Controls.Add(subnetAddress);
+            Controls.Add(label7);
             Controls.Add(panel2);
             Controls.Add(exit);
             Controls.Add(setGeoID);
@@ -452,5 +478,6 @@
         private Button exit;
         private Panel panel1;
         private Panel panel2;
+        private TextBox subnetAddress;
     }
 }

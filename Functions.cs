@@ -124,7 +124,7 @@ namespace OptimateConfigurationApp
                     }
                     else
                     {
-                        string path = System.IO.Path.Combine(baseKey.ToString(), keyPath);
+                        string path = Path.Combine(baseKey.ToString(), keyPath);
                         return $@"Registry subkey not found at path {path}. Skipping delete.";
                     }
                 }
@@ -138,7 +138,7 @@ namespace OptimateConfigurationApp
                 try
                 {
                     baseKey.DeleteSubKeyTree(keyPath.ToLowerInvariant(), true);
-                    string path = System.IO.Path.Combine(baseKey.ToString(), keyPath);
+                    string path = Path.Combine(baseKey.ToString(), keyPath);
                     return $"Subkey {path} and all child items deleted.";
                 }
                 catch(Exception ex)
@@ -152,9 +152,9 @@ namespace OptimateConfigurationApp
             try
             {
                 var shell = new WshShell();
-                dstName = System.IO.Path.GetFileNameWithoutExtension(dstName) + ".lnk";
-                string fullSrc = System.IO.Path.Combine(srcPath, srcName);
-                string fullDst = System.IO.Path.Combine(dstPath, dstName);
+                dstName = Path.GetFileNameWithoutExtension(dstName) + ".lnk";
+                string fullSrc = Path.Combine(srcPath, srcName);
+                string fullDst = Path.Combine(dstPath, dstName);
                 var shortcut = (IWshShortcut)shell.CreateShortcut(fullDst);
                 shortcut.TargetPath = fullSrc;
                 shortcut.WorkingDirectory = fullSrc;
@@ -177,16 +177,15 @@ namespace OptimateConfigurationApp
         public static string installMsi(string appName, string msiName, string appDirectory, string arguments)
         {
             string msiLocation = Directory.GetCurrentDirectory();
-            string fullInstallPath = System.IO.Path.Combine(appDirectory, appName);
+            string fullInstallPath = Path.Combine(appDirectory, appName);
             try
             {
                 if (!System.IO.File.Exists(fullInstallPath))
                 {
-                    string msiFullPath;
                     string[] fileList = Directory.GetFiles(msiLocation, msiName, SearchOption.AllDirectories);
                     if (fileList != null)
                     {
-                        msiFullPath = fileList[0];
+                        msiLocation = fileList[0];
                     }
                     else
                     {
@@ -194,13 +193,13 @@ namespace OptimateConfigurationApp
                     }
 
                     Process p = new();
-                    p.StartInfo.FileName = msiFullPath;
+                    p.StartInfo.FileName = msiLocation;
                     p.StartInfo.Arguments = arguments;
                     p.StartInfo.UseShellExecute = true;
                     p.Start();
                     p.WaitForExit();
 
-                    if (System.IO.Path.Exists(fullInstallPath))
+                    if (Path.Exists(fullInstallPath))
                     {
                         return $"{appName} installed successfully.";
                     }

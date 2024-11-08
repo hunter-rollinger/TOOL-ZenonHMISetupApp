@@ -28,7 +28,8 @@
                 firewall.Checked,
                 zenFonts.Checked,
                 regeditLockdown.Checked,
-                regeditCustom.Checked
+                regeditCustom.Checked,
+                writeCache.Checked
             ];
             bool[] install = [
                 zenonInstall.Checked,
@@ -67,6 +68,7 @@
             sharkInstall.Checked = state;
             zenonInstall.Checked = state;
             autoZenon.Checked = state;
+            writeCache.Checked = state;
         }
     }
 }

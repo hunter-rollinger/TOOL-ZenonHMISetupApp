@@ -48,6 +48,7 @@
             continueButton = new Button();
             selectNone = new Button();
             selectAll = new Button();
+            writeCache = new CheckBox();
             label2 = new Label();
             label1 = new Label();
             table.SuspendLayout();
@@ -84,6 +85,7 @@
             table.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 200F));
             table.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 150F));
             table.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 180F));
+            table.Controls.Add(writeCache, 0, 9);
             table.Controls.Add(zenonInstall, 1, 1);
             table.Controls.Add(label2, 0, 0);
             table.Controls.Add(label1, 1, 0);
@@ -102,7 +104,7 @@
             table.Controls.Add(regeditCustom, 0, 8);
             table.Location = new Point(12, 12);
             table.Name = "table";
-            table.RowCount = 9;
+            table.RowCount = 10;
             table.RowStyles.Add(new RowStyle(SizeType.Absolute, 27F));
             table.RowStyles.Add(new RowStyle(SizeType.Absolute, 25F));
             table.RowStyles.Add(new RowStyle(SizeType.Absolute, 25F));
@@ -112,7 +114,8 @@
             table.RowStyles.Add(new RowStyle(SizeType.Absolute, 25F));
             table.RowStyles.Add(new RowStyle(SizeType.Absolute, 25F));
             table.RowStyles.Add(new RowStyle(SizeType.Absolute, 25F));
-            table.Size = new Size(350, 227);
+            table.RowStyles.Add(new RowStyle(SizeType.Absolute, 25F));
+            table.Size = new Size(350, 252);
             table.TabIndex = 6;
             // 
             // zenonInstall
@@ -301,7 +304,7 @@
             // 
             // continueButton
             // 
-            continueButton.Location = new Point(277, 250);
+            continueButton.Location = new Point(277, 275);
             continueButton.Name = "continueButton";
             continueButton.Size = new Size(85, 25);
             continueButton.TabIndex = 7;
@@ -311,7 +314,7 @@
             // 
             // selectNone
             // 
-            selectNone.Location = new Point(145, 250);
+            selectNone.Location = new Point(145, 275);
             selectNone.Name = "selectNone";
             selectNone.Size = new Size(85, 25);
             selectNone.TabIndex = 8;
@@ -321,7 +324,7 @@
             // 
             // selectAll
             // 
-            selectAll.Location = new Point(12, 250);
+            selectAll.Location = new Point(12, 275);
             selectAll.Name = "selectAll";
             selectAll.Size = new Size(85, 25);
             selectAll.TabIndex = 9;
@@ -329,12 +332,25 @@
             selectAll.UseVisualStyleBackColor = true;
             selectAll.Click += selectAll_Click;
             // 
+            // writeCache
+            // 
+            writeCache.Anchor = AnchorStyles.Left;
+            writeCache.AutoSize = true;
+            writeCache.BackColor = Color.Transparent;
+            writeCache.Cursor = Cursors.Hand;
+            writeCache.Location = new Point(3, 230);
+            writeCache.Name = "writeCache";
+            writeCache.Size = new Size(131, 19);
+            writeCache.TabIndex = 40;
+            writeCache.Text = "Disable Write Cache";
+            writeCache.UseVisualStyleBackColor = false;
+            // 
             // SetupForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.Control;
-            ClientSize = new Size(374, 286);
+            ClientSize = new Size(374, 311);
             Controls.Add(selectAll);
             Controls.Add(selectNone);
             Controls.Add(continueButton);
@@ -375,5 +391,6 @@
         private Button selectAll;
         public CheckBox zenonInstall;
         public CheckBox autoZenon;
+        public CheckBox writeCache;
     }
 }
