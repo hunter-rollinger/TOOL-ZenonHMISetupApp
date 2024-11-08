@@ -90,6 +90,7 @@ namespace OptimateConfigurationApp
                     {
                         Functions.cmdExecute(psPath, $"Set-WinUILanguageOverride -Language {locale}");
                         Functions.cmdExecute(psPath, $"Set-WinUserLanguageList -LanguageList {locale} -Force");
+                        Functions.cmdExecute(psPath, $"Set-Culture {locale}");
                         Functions.newLine(outputText, $"Locale set to {locale}.");
                     }
                     catch (Exception ex)

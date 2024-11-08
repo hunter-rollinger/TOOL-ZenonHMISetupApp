@@ -100,7 +100,7 @@
 
 	<ItemGroup>
 		<EmbeddedResource Include="RequiredFiles\adobe1001.msi" />
-		<!-- <EmbeddedResource Include="RequiredFiles\aipscan391.exe" /> -->
+		<EmbeddedResource Include="RequiredFiles\aipscan391.exe" />
 		<EmbeddedResource Include="RequiredFiles\Data1.cab" />
 		<EmbeddedResource Include="RequiredFiles\uvnc1381.msi" />
 		<EmbeddedResource Include="RequiredFiles\windirstat112.exe" />
