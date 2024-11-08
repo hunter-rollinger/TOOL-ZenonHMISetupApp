@@ -1,6 +1,4 @@
-﻿using Windows.Media.Protection;
-
-namespace OptimateConfigurationApp
+﻿namespace OptimateConfigurationApp
 {
     public partial class SetupProgressForm : Form
     {

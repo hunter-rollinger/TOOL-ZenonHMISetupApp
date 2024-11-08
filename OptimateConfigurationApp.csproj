@@ -53,6 +53,11 @@
     <Prefer32Bit>False</Prefer32Bit>
   </PropertyGroup>
 
+  <PropertyGroup>
+	<NoWarn>CS8600</NoWarn>
+	<NoWarn>CS8618</NoWarn>
+  </PropertyGroup>
+
   <ItemGroup>
     <AdditionalFiles Remove="app.manifest" />
   </ItemGroup>

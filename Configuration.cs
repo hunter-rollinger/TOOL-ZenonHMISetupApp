@@ -682,10 +682,10 @@ namespace OptimateConfigurationApp
                         Functions.newLine(outputText, $"Error encountered while setting device name: {ex}", true);
                     }
                 }
-                
+
                 #endregion
                 #region set static ip
-                
+
                 if (identity[(int)Identification.deviceIP])
                 {
                     Functions.progress(progressBar);
@@ -711,7 +711,7 @@ namespace OptimateConfigurationApp
                         Functions.newLine(outputText, $"Error encountered while setting static IP address: {ex}", true);
                     }
                 }
-                
+
                 #endregion
 
                 #region cleanup & exit
