@@ -1,0 +1,52 @@
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net8.0-windows10.0.26100.0\Interop.IWshRuntimeLibrary.dll
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net8.0-windows10.0.26100.0\Interop.Shell32.dll
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net8.0-windows10.0.26100.0\Interop.NetFwTypeLib.dll
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net8.0-windows10.0.26100.0\OptimateConfigurationApp.csproj.ResolveComReference.cache
+C:\~REPOs\T - OptimateSetupApp\bin\Debug\net8.0-windows10.0.26100.0\OptimateConfigurationApp.exe
+C:\~REPOs\T - OptimateSetupApp\bin\Debug\net8.0-windows10.0.26100.0\OptimateConfigurationApp.deps.json
+C:\~REPOs\T - OptimateSetupApp\bin\Debug\net8.0-windows10.0.26100.0\OptimateConfigurationApp.runtimeconfig.json
+C:\~REPOs\T - OptimateSetupApp\bin\Debug\net8.0-windows10.0.26100.0\OptimateConfigurationApp.dll
+C:\~REPOs\T - OptimateSetupApp\bin\Debug\net8.0-windows10.0.26100.0\OptimateConfigurationApp.pdb
+C:\~REPOs\T - OptimateSetupApp\bin\Debug\net8.0-windows10.0.26100.0\Microsoft.Windows.SDK.NET.dll
+C:\~REPOs\T - OptimateSetupApp\bin\Debug\net8.0-windows10.0.26100.0\WinRT.Runtime.dll
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net8.0-windows10.0.26100.0\OptimateConfigurationApp.MainForm.resources
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net8.0-windows10.0.26100.0\OptimateConfigurationApp.SetupForm.resources
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net8.0-windows10.0.26100.0\OptimateConfigurationApp.SetupProgressForm.resources
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net8.0-windows10.0.26100.0\OptimateConfigurationApp.csproj.GenerateResource.cache
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net8.0-windows10.0.26100.0\OptimateConfigurationApp.GeneratedMSBuildEditorConfig.editorconfig
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net8.0-windows10.0.26100.0\OptimateConfigurationApp.AssemblyInfoInputs.cache
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net8.0-windows10.0.26100.0\OptimateConfigurationApp.AssemblyInfo.cs
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net8.0-windows10.0.26100.0\OptimateConfigurationApp.csproj.CoreCompileInputs.cache
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net8.0-windows10.0.26100.0\OptimateConfigurationApp.sourcelink.json
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net8.0-windows10.0.26100.0\Optimate.6C7BF2F5.Up2Date
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net8.0-windows10.0.26100.0\OptimateConfigurationApp.dll
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net8.0-windows10.0.26100.0\refint\OptimateConfigurationApp.dll
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net8.0-windows10.0.26100.0\OptimateConfigurationApp.pdb
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net8.0-windows10.0.26100.0\OptimateConfigurationApp.genruntimeconfig.cache
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net8.0-windows10.0.26100.0\ref\OptimateConfigurationApp.dll
+E:\.OptimateSetupTool\bin\Debug\net8.0-windows10.0.26100.0\OptimateConfigurationApp.exe
+E:\.OptimateSetupTool\bin\Debug\net8.0-windows10.0.26100.0\OptimateConfigurationApp.deps.json
+E:\.OptimateSetupTool\bin\Debug\net8.0-windows10.0.26100.0\OptimateConfigurationApp.runtimeconfig.json
+E:\.OptimateSetupTool\bin\Debug\net8.0-windows10.0.26100.0\OptimateConfigurationApp.dll
+E:\.OptimateSetupTool\bin\Debug\net8.0-windows10.0.26100.0\OptimateConfigurationApp.pdb
+E:\.OptimateSetupTool\bin\Debug\net8.0-windows10.0.26100.0\Microsoft.Windows.SDK.NET.dll
+E:\.OptimateSetupTool\bin\Debug\net8.0-windows10.0.26100.0\WinRT.Runtime.dll
+E:\.OptimateSetupTool\obj\Debug\net8.0-windows10.0.26100.0\Interop.IWshRuntimeLibrary.dll
+E:\.OptimateSetupTool\obj\Debug\net8.0-windows10.0.26100.0\Interop.Shell32.dll
+E:\.OptimateSetupTool\obj\Debug\net8.0-windows10.0.26100.0\Interop.NetFwTypeLib.dll
+E:\.OptimateSetupTool\obj\Debug\net8.0-windows10.0.26100.0\OptimateConfigurationApp.csproj.ResolveComReference.cache
+E:\.OptimateSetupTool\obj\Debug\net8.0-windows10.0.26100.0\OptimateConfigurationApp.MainForm.resources
+E:\.OptimateSetupTool\obj\Debug\net8.0-windows10.0.26100.0\OptimateConfigurationApp.SetupForm.resources
+E:\.OptimateSetupTool\obj\Debug\net8.0-windows10.0.26100.0\OptimateConfigurationApp.SetupProgressForm.resources
+E:\.OptimateSetupTool\obj\Debug\net8.0-windows10.0.26100.0\OptimateConfigurationApp.csproj.GenerateResource.cache
+E:\.OptimateSetupTool\obj\Debug\net8.0-windows10.0.26100.0\OptimateConfigurationApp.GeneratedMSBuildEditorConfig.editorconfig
+E:\.OptimateSetupTool\obj\Debug\net8.0-windows10.0.26100.0\OptimateConfigurationApp.AssemblyInfoInputs.cache
+E:\.OptimateSetupTool\obj\Debug\net8.0-windows10.0.26100.0\OptimateConfigurationApp.AssemblyInfo.cs
+E:\.OptimateSetupTool\obj\Debug\net8.0-windows10.0.26100.0\OptimateConfigurationApp.csproj.CoreCompileInputs.cache
+E:\.OptimateSetupTool\obj\Debug\net8.0-windows10.0.26100.0\OptimateConfigurationApp.sourcelink.json
+E:\.OptimateSetupTool\obj\Debug\net8.0-windows10.0.26100.0\Optimate.6C7BF2F5.Up2Date
+E:\.OptimateSetupTool\obj\Debug\net8.0-windows10.0.26100.0\OptimateConfigurationApp.dll
+E:\.OptimateSetupTool\obj\Debug\net8.0-windows10.0.26100.0\refint\OptimateConfigurationApp.dll
+E:\.OptimateSetupTool\obj\Debug\net8.0-windows10.0.26100.0\OptimateConfigurationApp.pdb
+E:\.OptimateSetupTool\obj\Debug\net8.0-windows10.0.26100.0\OptimateConfigurationApp.genruntimeconfig.cache
+E:\.OptimateSetupTool\obj\Debug\net8.0-windows10.0.26100.0\ref\OptimateConfigurationApp.dll

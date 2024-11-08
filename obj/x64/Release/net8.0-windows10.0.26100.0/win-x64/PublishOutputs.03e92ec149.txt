@@ -1,0 +1,7 @@
+C:\~REPOs\T - OptimateSetupApp\bin\x64\Publish\net8.0-windows\OptimateConfigurationApp.pdb
+C:\~REPOs\T - OptimateSetupApp\bin\x64\Publish\net8.0-windows\D3DCompiler_47_cor3.dll
+C:\~REPOs\T - OptimateSetupApp\bin\x64\Publish\net8.0-windows\PenImc_cor3.dll
+C:\~REPOs\T - OptimateSetupApp\bin\x64\Publish\net8.0-windows\PresentationNative_cor3.dll
+C:\~REPOs\T - OptimateSetupApp\bin\x64\Publish\net8.0-windows\vcruntime140_cor3.dll
+C:\~REPOs\T - OptimateSetupApp\bin\x64\Publish\net8.0-windows\wpfgfx_cor3.dll
+C:\~REPOs\T - OptimateSetupApp\bin\x64\Publish\net8.0-windows\OptimateConfigurationApp.exe

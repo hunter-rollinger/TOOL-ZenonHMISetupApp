@@ -1,0 +1,5 @@
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net8.0-windows7.0\OptimateConfigurationApp.csproj.AssemblyReference.cache
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net8.0-windows7.0\Interop.IWshRuntimeLibrary.dll
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net8.0-windows7.0\Interop.Shell32.dll
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net8.0-windows7.0\Interop.NetFwTypeLib.dll
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net8.0-windows7.0\OptimateConfigurationApp.csproj.ResolveComReference.cache

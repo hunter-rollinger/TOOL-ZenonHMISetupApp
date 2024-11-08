@@ -1,0 +1,45 @@
+C:\~REPOs\RAJ-Tools\OptimateConfigurationApp\bin\Debug\net8.0-windows\OptimateConfigurationApp.exe
+C:\~REPOs\RAJ-Tools\OptimateConfigurationApp\bin\Debug\net8.0-windows\OptimateConfigurationApp.deps.json
+C:\~REPOs\RAJ-Tools\OptimateConfigurationApp\bin\Debug\net8.0-windows\OptimateConfigurationApp.runtimeconfig.json
+C:\~REPOs\RAJ-Tools\OptimateConfigurationApp\bin\Debug\net8.0-windows\OptimateConfigurationApp.dll
+C:\~REPOs\RAJ-Tools\OptimateConfigurationApp\bin\Debug\net8.0-windows\OptimateConfigurationApp.pdb
+C:\~REPOs\RAJ-Tools\OptimateConfigurationApp\obj\Debug\net8.0-windows\Interop.IWshRuntimeLibrary.dll
+C:\~REPOs\RAJ-Tools\OptimateConfigurationApp\obj\Debug\net8.0-windows\Interop.Shell32.dll
+C:\~REPOs\RAJ-Tools\OptimateConfigurationApp\obj\Debug\net8.0-windows\OptimateConfigurationApp.csproj.ResolveComReference.cache
+C:\~REPOs\RAJ-Tools\OptimateConfigurationApp\obj\Debug\net8.0-windows\OptimateConfigurationApp.MainForm.resources
+C:\~REPOs\RAJ-Tools\OptimateConfigurationApp\obj\Debug\net8.0-windows\OptimateConfigurationApp.SetupForm.resources
+C:\~REPOs\RAJ-Tools\OptimateConfigurationApp\obj\Debug\net8.0-windows\OptimateConfigurationApp.SetupProgressForm.resources
+C:\~REPOs\RAJ-Tools\OptimateConfigurationApp\obj\Debug\net8.0-windows\OptimateConfigurationApp.csproj.GenerateResource.cache
+C:\~REPOs\RAJ-Tools\OptimateConfigurationApp\obj\Debug\net8.0-windows\OptimateConfigurationApp.GeneratedMSBuildEditorConfig.editorconfig
+C:\~REPOs\RAJ-Tools\OptimateConfigurationApp\obj\Debug\net8.0-windows\OptimateConfigurationApp.AssemblyInfoInputs.cache
+C:\~REPOs\RAJ-Tools\OptimateConfigurationApp\obj\Debug\net8.0-windows\OptimateConfigurationApp.AssemblyInfo.cs
+C:\~REPOs\RAJ-Tools\OptimateConfigurationApp\obj\Debug\net8.0-windows\OptimateConfigurationApp.csproj.CoreCompileInputs.cache
+C:\~REPOs\RAJ-Tools\OptimateConfigurationApp\obj\Debug\net8.0-windows\OptimateConfigurationApp.sourcelink.json
+C:\~REPOs\RAJ-Tools\OptimateConfigurationApp\obj\Debug\net8.0-windows\OptimateConfigurationApp.dll
+C:\~REPOs\RAJ-Tools\OptimateConfigurationApp\obj\Debug\net8.0-windows\refint\OptimateConfigurationApp.dll
+C:\~REPOs\RAJ-Tools\OptimateConfigurationApp\obj\Debug\net8.0-windows\OptimateConfigurationApp.pdb
+C:\~REPOs\RAJ-Tools\OptimateConfigurationApp\obj\Debug\net8.0-windows\OptimateConfigurationApp.genruntimeconfig.cache
+C:\~REPOs\RAJ-Tools\OptimateConfigurationApp\obj\Debug\net8.0-windows\ref\OptimateConfigurationApp.dll
+C:\~REPOs\T - OptimateSetupApp\bin\Debug\net8.0-windows\OptimateConfigurationApp.exe
+C:\~REPOs\T - OptimateSetupApp\bin\Debug\net8.0-windows\OptimateConfigurationApp.deps.json
+C:\~REPOs\T - OptimateSetupApp\bin\Debug\net8.0-windows\OptimateConfigurationApp.runtimeconfig.json
+C:\~REPOs\T - OptimateSetupApp\bin\Debug\net8.0-windows\OptimateConfigurationApp.dll
+C:\~REPOs\T - OptimateSetupApp\bin\Debug\net8.0-windows\OptimateConfigurationApp.pdb
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net8.0-windows\Interop.IWshRuntimeLibrary.dll
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net8.0-windows\Interop.Shell32.dll
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net8.0-windows\OptimateConfigurationApp.csproj.ResolveComReference.cache
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net8.0-windows\OptimateConfigurationApp.MainForm.resources
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net8.0-windows\OptimateConfigurationApp.SetupForm.resources
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net8.0-windows\OptimateConfigurationApp.SetupProgressForm.resources
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net8.0-windows\OptimateConfigurationApp.csproj.GenerateResource.cache
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net8.0-windows\OptimateConfigurationApp.GeneratedMSBuildEditorConfig.editorconfig
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net8.0-windows\OptimateConfigurationApp.AssemblyInfoInputs.cache
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net8.0-windows\OptimateConfigurationApp.AssemblyInfo.cs
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net8.0-windows\OptimateConfigurationApp.csproj.CoreCompileInputs.cache
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net8.0-windows\OptimateConfigurationApp.sourcelink.json
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net8.0-windows\OptimateConfigurationApp.dll
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net8.0-windows\refint\OptimateConfigurationApp.dll
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net8.0-windows\OptimateConfigurationApp.pdb
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net8.0-windows\OptimateConfigurationApp.genruntimeconfig.cache
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net8.0-windows\ref\OptimateConfigurationApp.dll
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net8.0-windows\Interop.NetFwTypeLib.dll

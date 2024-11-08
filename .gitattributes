@@ -1,0 +1,9 @@
+/bin/Debug/net8.0-windows/Data1.cab filter=lfs diff=lfs merge=lfs -text
+/bin/Debug/net8.0-windows/OptimateConfigurationApp.dll filter=lfs diff=lfs merge=lfs -text
+/bin/Debug/net8.0-windows10.0.26100.0/Data1.cab filter=lfs diff=lfs merge=lfs -text
+/bin/Debug/net8.0-windows10.0.26100.0/wireshark426.exe filter=lfs diff=lfs merge=lfs -text
+/bin/x64/Release/net8.0-windows10.0.26100.0/OptimateConfigurationApp.dll filter=lfs diff=lfs merge=lfs -text
+/obj/Debug/net8.0-windows/OptimateConfigurationApp.dll filter=lfs diff=lfs merge=lfs -text
+/obj/Debug/net8.0-windows10.0.26100.0/OptimateConfigurationApp.dll filter=lfs diff=lfs merge=lfs -text
+/obj/x64/Release/net8.0-windows10.0.26100.0/OptimateConfigurationApp.dll filter=lfs diff=lfs merge=lfs -text
+/obj/x64/Release/net8.0-windows10.0.26100.0/win-x64/OptimateConfigurationApp.dll filter=lfs diff=lfs merge=lfs -text
