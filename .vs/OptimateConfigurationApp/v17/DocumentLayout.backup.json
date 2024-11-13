@@ -3,16 +3,20 @@
   "WorkspaceRootPath": "E:\\.OptimateSetupTool\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{40DAEFFC-7D92-4229-A7AC-EAC0AA9951C6}|OptimateConfigurationApp.csproj|e:\\.optimatesetuptool\\setupprogressform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{40DAEFFC-7D92-4229-A7AC-EAC0AA9951C6}|OptimateConfigurationApp.csproj|solutionrelative:setupprogressform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{40DAEFFC-7D92-4229-A7AC-EAC0AA9951C6}|OptimateConfigurationApp.csproj|e:\\.optimatesetuptool\\functions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{40DAEFFC-7D92-4229-A7AC-EAC0AA9951C6}|OptimateConfigurationApp.csproj|solutionrelative:functions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{40DAEFFC-7D92-4229-A7AC-EAC0AA9951C6}|OptimateConfigurationApp.csproj|e:\\.optimatesetuptool\\configuration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{40DAEFFC-7D92-4229-A7AC-EAC0AA9951C6}|OptimateConfigurationApp.csproj|solutionrelative:configuration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{40DAEFFC-7D92-4229-A7AC-EAC0AA9951C6}|OptimateConfigurationApp.csproj|e:\\.optimatesetuptool\\optimateconfigurationapp.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
-      "RelativeMoniker": "D:0:0:{40DAEFFC-7D92-4229-A7AC-EAC0AA9951C6}|OptimateConfigurationApp.csproj|solutionrelative:optimateconfigurationapp.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+      "AbsoluteMoniker": "D:0:0:{40DAEFFC-7D92-4229-A7AC-EAC0AA9951C6}|OptimateConfigurationApp.csproj|e:\\.optimatesetuptool\\main.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{40DAEFFC-7D92-4229-A7AC-EAC0AA9951C6}|OptimateConfigurationApp.csproj|solutionrelative:main.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{40DAEFFC-7D92-4229-A7AC-EAC0AA9951C6}|OptimateConfigurationApp.csproj|e:\\.optimatesetuptool\\optimateconfigurationapp.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|",
+      "RelativeMoniker": "D:0:0:{40DAEFFC-7D92-4229-A7AC-EAC0AA9951C6}|OptimateConfigurationApp.csproj|solutionrelative:optimateconfigurationapp.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|"
     }
   ],
   "DocumentGroupContainers": [
@@ -22,32 +26,19 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "OptimateConfigurationApp",
-              "DocumentMoniker": "E:\\.OptimateSetupTool\\OptimateConfigurationApp.csproj",
-              "RelativeDocumentMoniker": "OptimateConfigurationApp.csproj",
-              "ToolTip": "E:\\.OptimateSetupTool\\OptimateConfigurationApp.csproj",
-              "RelativeToolTip": "OptimateConfigurationApp.csproj",
-              "ViewState": "AgIAAB4AAAAAAAAAAAAAAC8AAAASAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2024-11-08T19:33:03.933Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "SetupProgressForm.cs",
-              "DocumentMoniker": "E:\\.OptimateSetupTool\\SetupProgressForm.cs",
-              "RelativeDocumentMoniker": "SetupProgressForm.cs",
-              "ToolTip": "E:\\.OptimateSetupTool\\SetupProgressForm.cs",
-              "RelativeToolTip": "SetupProgressForm.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Title": "Functions.cs",
+              "DocumentMoniker": "E:\\.OptimateSetupTool\\Functions.cs",
+              "RelativeDocumentMoniker": "Functions.cs",
+              "ToolTip": "E:\\.OptimateSetupTool\\Functions.cs",
+              "RelativeToolTip": "Functions.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-11-08T19:26:23.84Z",
+              "WhenOpened": "2024-11-13T14:23:06.074Z",
               "EditorCaption": ""
             },
             {
@@ -58,14 +49,35 @@
               "RelativeDocumentMoniker": "Configuration.cs",
               "ToolTip": "E:\\.OptimateSetupTool\\Configuration.cs",
               "RelativeToolTip": "Configuration.cs",
-              "ViewState": "AgIAAL4AAAAAAAAAAAArwLYCAAAyAAAAAAAAAA==",
+              "ViewState": "AgIAAJcAAAAAAAAAAAArwFIAAAAQAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-11-08T19:26:23.213Z",
+              "WhenOpened": "2024-11-13T13:59:50.151Z",
               "EditorCaption": ""
             },
             {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Main.cs",
+              "DocumentMoniker": "E:\\.OptimateSetupTool\\Main.cs",
+              "RelativeDocumentMoniker": "Main.cs",
+              "ToolTip": "E:\\.OptimateSetupTool\\Main.cs",
+              "RelativeToolTip": "Main.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-11-13T13:52:51.566Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "OptimateConfigurationApp",
+              "DocumentMoniker": "E:\\.OptimateSetupTool\\OptimateConfigurationApp.csproj",
+              "RelativeDocumentMoniker": "OptimateConfigurationApp.csproj",
+              "ToolTip": "E:\\.OptimateSetupTool\\OptimateConfigurationApp.csproj",
+              "RelativeToolTip": "OptimateConfigurationApp.csproj",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2024-11-13T13:29:30.054Z",
+              "EditorCaption": ""
             }
           ]
         }

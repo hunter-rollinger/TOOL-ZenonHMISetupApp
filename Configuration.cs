@@ -1,6 +1,7 @@
 ﻿using System.IO.Compression;
 using System.Net.NetworkInformation;
 using System.Runtime.InteropServices;
+using System.Windows.Shapes;
 using Microsoft.Win32;
 using NetFwTypeLib;
 
@@ -288,7 +289,7 @@ namespace OptimateConfigurationApp
                         if (!(result.Length == 0 || string.IsNullOrWhiteSpace(result[0])))
                         {
                             string plan = result[0];
-                            string name = Path.GetFileNameWithoutExtension(plan);
+                            string name = System.IO.Path.GetFileNameWithoutExtension(plan);
 
                             string list = Functions.cmdExecute("cmd.exe", "/c powercfg /list");
                             if (!list.Contains(name))
@@ -340,7 +341,7 @@ namespace OptimateConfigurationApp
                             {
                                 if (!file.Contains("desktop.ini"))
                                 {
-                                    string ext = Path.GetExtension(file);
+                                    string ext = System.IO.Path.GetExtension(file);
                                     if (ext == string.Empty)
                                     {
                                         Directory.Delete(file, true);
@@ -419,7 +420,7 @@ namespace OptimateConfigurationApp
 
                             string unpin = "5387";
                             string appdata = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
-                            string quicklaunch = Path.Combine(appdata, @"Microsoft\Internet Explorer\Quick Launch");
+                            string quicklaunch = System.IO.Path.Combine(appdata, @"Microsoft\Internet Explorer\Quick Launch");
                             string[] goodFiles = ["show desktop", "switch between windows", "desktop.ini"];
                             string[] taskbar = Directory.GetFiles(quicklaunch, "*.lnk", SearchOption.AllDirectories);
 
@@ -501,10 +502,10 @@ namespace OptimateConfigurationApp
                         Functions.RegEdit.modifyItem(hkcu, registries[7], "ShowTabletKeyboard", 0, true, RegistryValueKind.DWord, true);
                         Functions.RegEdit.modifyItem(hkcu, registries[8], "TouchGestureSetting", 0, true, RegistryValueKind.DWord, true);
                         Functions.RegEdit.modifyItem(hkcu, registries[8], "ScreenSaveActive", "0", true, RegistryValueKind.String, true);
-                        Functions.RegEdit.modifyItem(hkcu, Path.Combine(registries[10], "StickyKeys"), "Flags", "506", true, RegistryValueKind.String, true);
-                        Functions.RegEdit.modifyItem(hkcu, Path.Combine(registries[10], "ToggleKeys"), "Flags", "58", true, RegistryValueKind.String, true);
-                        Functions.RegEdit.modifyItem(hkcu, Path.Combine(registries[10], "MouseKeys"), "Flags", "0", true, RegistryValueKind.String, true);
-                        Functions.RegEdit.modifyItem(hkcu, Path.Combine(registries[10], "HighContrast"), "Flags", "0", true, RegistryValueKind.String, true);
+                        Functions.RegEdit.modifyItem(hkcu, System.IO.Path.Combine(registries[10], "StickyKeys"), "Flags", "506", true, RegistryValueKind.String, true);
+                        Functions.RegEdit.modifyItem(hkcu, System.IO.Path.Combine(registries[10], "ToggleKeys"), "Flags", "58", true, RegistryValueKind.String, true);
+                        Functions.RegEdit.modifyItem(hkcu, System.IO.Path.Combine(registries[10], "MouseKeys"), "Flags", "0", true, RegistryValueKind.String, true);
+                        Functions.RegEdit.modifyItem(hkcu, System.IO.Path.Combine(registries[10], "HighContrast"), "Flags", "0", true, RegistryValueKind.String, true);
                         Functions.RegEdit.modifyItem(hkcu, registries[11], "Flags", "122", true, RegistryValueKind.String, true);
                         Functions.RegEdit.modifyItem(hkcu, registries[11], "BounceTime", "0", true, RegistryValueKind.String, true);
 
@@ -561,7 +562,7 @@ namespace OptimateConfigurationApp
                         }
                         if (!string.IsNullOrWhiteSpace(image))
                         {
-                            destination = Path.Combine(destination, image.Split("\\").Last());
+                            destination = System.IO.Path.Combine(destination, image.Split("\\").Last());
                             File.Copy(image, destination, true);
                             Functions.RegEdit.modifyItem(hklm, registries[2], "LockScreenImagePath", destination, true, RegistryValueKind.String, true);
                             Functions.RegEdit.modifyItem(hkcu, registries[3], "wallpaper", destination, true, RegistryValueKind.String, true);
@@ -723,7 +724,7 @@ namespace OptimateConfigurationApp
                     string[] allowedFiles = [
                         "adobe1001.msi", "data1.cab", "jones.pow", "logo_hmi.png", "logo_tablet.png",
                         "syspin.exe", "uvnc1381.msi", "windirstat112.exe", "wireshark426.exe",
-                        "ZenonSetup.config", "aipscan391.exe", "fonts.zip", "fonts"
+                        "zenonsetup.config", "aipscan391.exe", "fonts.zip", "fonts"
                         ];
                     string[] fileList = Directory.GetFiles(home);
                     foreach (string file in fileList)
@@ -731,7 +732,7 @@ namespace OptimateConfigurationApp
                         string tmp = file.Split('\\').Last();
                         if (allowedFiles.Contains(tmp.ToLowerInvariant()))
                         {
-                            string ext = Path.GetExtension(file);
+                            string ext = System.IO.Path.GetExtension(file);
                             if (ext == string.Empty)
                             {
                                 Directory.Delete(file, true);
@@ -753,8 +754,8 @@ namespace OptimateConfigurationApp
                 Functions.replaceText(stageText, "Installation & Configuration Complete.");
                 Functions.newLine(outputText, "Installation & Configuration Complete.");
                 Functions.newLine(outputText, "");
-                TopMost = false;
-                SendToBack();
+                Invoke(new Action(() => TopMost = false));
+                Invoke(new Action(() => SendToBack()));
                 var exitResult = MessageBox.Show("Installation & Configuration complete.\nExit application & Reboot?", _run.titleBarText, MessageBoxButtons.YesNo, MessageBoxIcon.Information);
                 if (exitResult == DialogResult.Yes)
                 {
