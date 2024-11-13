@@ -18,9 +18,9 @@ namespace OptimateConfigurationApp
                 DriveInfo drive = new(Path.GetPathRoot(currentPath)!);
                 if (drive.DriveType == DriveType.Fixed)
                 {
-                    Functions.ExtractFiles();
                     if (!currentPath.Contains("desktop", StringComparison.CurrentCultureIgnoreCase))
                     {
+                        Functions.ExtractFiles();
                         if (File.Exists(filePath))
                         {
                             string[] cfgFile = [];
