@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("OptimateConfigurationApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1639f80b5fac9a95e3ea1f86315fb2e6a5aa29b8")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a27d13b1db7cc64f3af1264918c155503998d4bf")]
 [assembly: System.Reflection.AssemblyProductAttribute("OptimateConfigurationApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("OptimateConfigurationApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

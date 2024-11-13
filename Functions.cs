@@ -62,6 +62,11 @@ namespace OptimateConfigurationApp
             else
             {
                 bar.PerformStep();
+                Process[] processes = Process.GetProcessesByName("explorer");
+                if (processes.Length == 0)
+                {
+                    Process.Start("explorer.exe");
+                }
             }
         }
         public class RegEdit

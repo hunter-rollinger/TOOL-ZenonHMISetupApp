@@ -1,4 +1,5 @@
-﻿using System.IO.Compression;
+﻿using System.Diagnostics;
+using System.IO.Compression;
 using System.Net.NetworkInformation;
 using System.Runtime.InteropServices;
 using System.Windows.Shapes;
@@ -205,9 +206,16 @@ namespace OptimateConfigurationApp
                         string[] searchResults = Directory.GetFiles(home, appName, SearchOption.AllDirectories);
                         if (string.IsNullOrEmpty(searchResults[0]) == false)
                         {
-                            string fontRegPath = searchResults[0];
-                            string output = Functions.cmdExecute(fontRegPath, "/copy");
-                            Functions.newLine(outputText, output);
+                            ProcessStartInfo exe = new ProcessStartInfo
+                            {
+                                FileName = searchResults[0],
+                                WorkingDirectory = searchResults[0].Replace(appName, ""),
+                                Arguments = "/copy",
+                                UseShellExecute = false,
+                                CreateNoWindow = true
+                            };
+                            using Process process = Process.Start(exe)!;
+                            if (!process.WaitForExit(10000)) { process.Kill(); }
 
                             string[] fonts = Directory.GetFiles(home, "*.ttf", SearchOption.AllDirectories);
                             string path = @$"C:\Windows\Fonts";

@@ -7,3 +7,5 @@
 /obj/Debug/net8.0-windows10.0.26100.0/OptimateConfigurationApp.dll filter=lfs diff=lfs merge=lfs -text
 /obj/x64/Release/net8.0-windows10.0.26100.0/OptimateConfigurationApp.dll filter=lfs diff=lfs merge=lfs -text
 /obj/x64/Release/net8.0-windows10.0.26100.0/win-x64/OptimateConfigurationApp.dll filter=lfs diff=lfs merge=lfs -text
+/OptimateConfigurationApp.exe filter=lfs diff=lfs merge=lfs -text
+/OptimateConfigurationApp.zip filter=lfs diff=lfs merge=lfs -text
