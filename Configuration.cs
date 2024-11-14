@@ -2,7 +2,6 @@
 using System.IO.Compression;
 using System.Net.NetworkInformation;
 using System.Runtime.InteropServices;
-using System.Windows.Shapes;
 using Microsoft.Win32;
 using NetFwTypeLib;
 
@@ -194,7 +193,7 @@ namespace OptimateConfigurationApp
                 // settings
                 #region fonts
 
-                if (settings[(int)Options.fonts] == true)
+                if (settings[(int)Options.fonts])
                 {
                     Functions.progress(progressBar);
                     Functions.replaceText(stageText, "Installing Optimate required fonts...");
@@ -252,7 +251,7 @@ namespace OptimateConfigurationApp
                 #endregion
                 #region firewall
 
-                if (settings[(int)Options.firewall] == true)
+                if (settings[(int)Options.firewall])
                 {
                     Functions.progress(progressBar);
                     Functions.replaceText(stageText, "Configuring firewall rules...");
@@ -287,7 +286,7 @@ namespace OptimateConfigurationApp
                 #endregion
                 #region power plan
                 
-                if (settings[(int)Options.powerPlan] == true)
+                if (settings[(int)Options.powerPlan])
                 {
                     Functions.progress(progressBar);
                     Functions.replaceText(stageText, "Setting up power plan...");
@@ -297,7 +296,7 @@ namespace OptimateConfigurationApp
                         if (!(result.Length == 0 || string.IsNullOrWhiteSpace(result[0])))
                         {
                             string plan = result[0];
-                            string name = System.IO.Path.GetFileNameWithoutExtension(plan);
+                            string name = Path.GetFileNameWithoutExtension(plan);
 
                             string list = Functions.cmdExecute("cmd.exe", "/c powercfg /list");
                             if (!list.Contains(name))
@@ -331,7 +330,7 @@ namespace OptimateConfigurationApp
                 #endregion
                 #region clear desktop
 
-                if (settings[(int)Options.clearDesktop] == true)
+                if (settings[(int)Options.clearDesktop])
                 {
                     try
                     {
@@ -349,7 +348,7 @@ namespace OptimateConfigurationApp
                             {
                                 if (!file.Contains("desktop.ini"))
                                 {
-                                    string ext = System.IO.Path.GetExtension(file);
+                                    string ext = Path.GetExtension(file);
                                     if (ext == string.Empty)
                                     {
                                         Directory.Delete(file, true);
@@ -380,7 +379,7 @@ namespace OptimateConfigurationApp
                 #endregion
                 #region autostart zenon
 
-                if (settings[(int)Options.autostartZenon] == true)
+                if (settings[(int)Options.autostartZenon])
                 {
                     Functions.progress(progressBar);
                     Functions.replaceText(stageText, "Setting Optimate to automatically start...");
@@ -409,7 +408,7 @@ namespace OptimateConfigurationApp
                 #endregion
                 #region create shortcuts
 
-                if (settings[(int)Options.shortcuts] == true)
+                if (settings[(int)Options.shortcuts])
                 {
                     Functions.progress(progressBar);
                     Functions.replaceText(stageText, "Creating application shortcuts...");
@@ -428,7 +427,7 @@ namespace OptimateConfigurationApp
 
                             string unpin = "5387";
                             string appdata = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
-                            string quicklaunch = System.IO.Path.Combine(appdata, @"Microsoft\Internet Explorer\Quick Launch");
+                            string quicklaunch = Path.Combine(appdata, @"Microsoft\Internet Explorer\Quick Launch");
                             string[] goodFiles = ["show desktop", "switch between windows", "desktop.ini"];
                             string[] taskbar = Directory.GetFiles(quicklaunch, "*.lnk", SearchOption.AllDirectories);
 
@@ -463,7 +462,7 @@ namespace OptimateConfigurationApp
                 #endregion
                 #region registry lockdown
 
-                if ((settings[(int)Options.regLockdown] == true) && (deviceType != (int)Devices.other))
+                if (settings[(int)Options.regLockdown] && ((deviceType == (int)Devices.hmi) || (deviceType == (int)Devices.tablet)))
                 {
                     Functions.progress(progressBar);
                     Functions.replaceText(stageText, "Locking down system via windows registry...");
@@ -487,7 +486,7 @@ namespace OptimateConfigurationApp
                         @"SOFTWARE\Policies\Microsoft\Windows\Explorer",    // 6
                         @$"{currentVersion}Authentication\LogonUI",    // 7
                         @"Control Panel\Desktop",   // 8
-                        @$"{currentVersion}AutoRotation",   // hklm // tablet
+                        @$"{currentVersion}AutoRotation",   // hklm
                         @"Control Panel\Accessibility\",    // 10
                         @"Control Panel\Accessibility\Keyboard Response"    // 11
                     ];
@@ -503,6 +502,8 @@ namespace OptimateConfigurationApp
                         Functions.RegEdit.modifyItem(hkcu, registries[3], "HideFileExt", 0, true, RegistryValueKind.DWord, true);
                         Functions.RegEdit.modifyItem(hkcu, registries[3], "ShowCortanaButton", 0, true, RegistryValueKind.DWord, true);
                         Functions.RegEdit.modifyItem(hkcu, registries[3], "DontPrettyPath", 1, true, RegistryValueKind.DWord, true);
+                        Functions.RegEdit.modifyItem(hkcu, registries[3], "TaskbarAl", 0, true, RegistryValueKind.DWord, true);
+                        Functions.RegEdit.modifyItem(hkcu, registries[3], "TaskbarMn", 0, true, RegistryValueKind.DWord, true);
                         Functions.RegEdit.modifyItem(hkcu, registries[4], "ToastEnabled", 0, true, RegistryValueKind.DWord, true);
                         Functions.RegEdit.modifyItem(hkcu, registries[4], "LockScreenToastEnabled", 0, true, RegistryValueKind.DWord, true);
                         Functions.RegEdit.modifyItem(hklm, registries[5], "value", 0, true, RegistryValueKind.DWord, true);
@@ -510,19 +511,13 @@ namespace OptimateConfigurationApp
                         Functions.RegEdit.modifyItem(hkcu, registries[7], "ShowTabletKeyboard", 0, true, RegistryValueKind.DWord, true);
                         Functions.RegEdit.modifyItem(hkcu, registries[8], "TouchGestureSetting", 0, true, RegistryValueKind.DWord, true);
                         Functions.RegEdit.modifyItem(hkcu, registries[8], "ScreenSaveActive", "0", true, RegistryValueKind.String, true);
-                        Functions.RegEdit.modifyItem(hkcu, System.IO.Path.Combine(registries[10], "StickyKeys"), "Flags", "506", true, RegistryValueKind.String, true);
-                        Functions.RegEdit.modifyItem(hkcu, System.IO.Path.Combine(registries[10], "ToggleKeys"), "Flags", "58", true, RegistryValueKind.String, true);
-                        Functions.RegEdit.modifyItem(hkcu, System.IO.Path.Combine(registries[10], "MouseKeys"), "Flags", "0", true, RegistryValueKind.String, true);
-                        Functions.RegEdit.modifyItem(hkcu, System.IO.Path.Combine(registries[10], "HighContrast"), "Flags", "0", true, RegistryValueKind.String, true);
+                        Functions.RegEdit.modifyItem(hkcu, registries[9], "Enable", 0, true, RegistryValueKind.DWord, true);
+                        Functions.RegEdit.modifyItem(hkcu, Path.Combine(registries[10], "StickyKeys"), "Flags", "506", true, RegistryValueKind.String, true);
+                        Functions.RegEdit.modifyItem(hkcu, Path.Combine(registries[10], "ToggleKeys"), "Flags", "58", true, RegistryValueKind.String, true);
+                        Functions.RegEdit.modifyItem(hkcu, Path.Combine(registries[10], "MouseKeys"), "Flags", "0", true, RegistryValueKind.String, true);
+                        Functions.RegEdit.modifyItem(hkcu, Path.Combine(registries[10], "HighContrast"), "Flags", "0", true, RegistryValueKind.String, true);
                         Functions.RegEdit.modifyItem(hkcu, registries[11], "Flags", "122", true, RegistryValueKind.String, true);
                         Functions.RegEdit.modifyItem(hkcu, registries[11], "BounceTime", "0", true, RegistryValueKind.String, true);
-
-                        if (deviceType == (int)Devices.tablet)
-                        {
-                            Functions.RegEdit.modifyItem(hkcu, registries[9], "Enable", 0, true, RegistryValueKind.DWord, true);
-                            Functions.RegEdit.modifyItem(hkcu, registries[3], "TaskbarAl", 0, true, RegistryValueKind.DWord, true);
-                            Functions.RegEdit.modifyItem(hkcu, registries[3], "TaskbarMn", 0, true, RegistryValueKind.DWord, true);
-                        }
 
                         Functions.newLine(outputText, "Registry lockdown complete.");
                     }
@@ -535,7 +530,7 @@ namespace OptimateConfigurationApp
                 #endregion
                 #region registry customizations
 
-                if ((settings[(int)Options.regCustom] == true) && (deviceType != (int)Devices.other))
+                if (settings[(int)Options.regCustom] && ((deviceType == (int)Devices.hmi) || (deviceType == (int)Devices.tablet)))
                 {
                     Functions.progress(progressBar);
                     Functions.replaceText(stageText, "Customizing system via windows registry...");
@@ -570,7 +565,7 @@ namespace OptimateConfigurationApp
                         }
                         if (!string.IsNullOrWhiteSpace(image))
                         {
-                            destination = System.IO.Path.Combine(destination, image.Split("\\").Last());
+                            destination = Path.Combine(destination, image.Split("\\").Last());
                             File.Copy(image, destination, true);
                             Functions.RegEdit.modifyItem(hklm, registries[2], "LockScreenImagePath", destination, true, RegistryValueKind.String, true);
                             Functions.RegEdit.modifyItem(hkcu, registries[3], "wallpaper", destination, true, RegistryValueKind.String, true);
@@ -650,7 +645,7 @@ namespace OptimateConfigurationApp
                 // identity pt2
                 #region computer name
                 
-                if (identity[(int)Identification.serialNumber])
+                if (identity[(int)Identification.serialNumber] && ((deviceType == (int)Devices.hmi) || (deviceType == (int)Devices.tablet)))
                 {
                     Functions.progress(progressBar);
                     Functions.replaceText(stageText, "Setting device name and description...");
@@ -674,7 +669,7 @@ namespace OptimateConfigurationApp
                             if (string.Compare(newCMP, oldCMP) != 0)
                             {
                                 Functions.cmdExecute(psPath, $"Rename-Computer -NewName {newName} -Force");
-                                Functions.cmdExecute(psPath, $"net config server /srvcomment:{newDesc}");
+                                Functions.cmdExecute(psPath, $"net config server /srvcomment:\"{newDesc}\"");
                                 Functions.newLine(outputText, $"Old Computer Name: {oldName}");
                                 Functions.newLine(outputText, $"New Computer Name: {newName}");
                                 Functions.newLine(outputText, $"Old Computer Description: {oldDesc}");
@@ -695,7 +690,7 @@ namespace OptimateConfigurationApp
                 #endregion
                 #region set static ip
 
-                if (identity[(int)Identification.deviceIP])
+                if (identity[(int)Identification.deviceIP] && ((deviceType == (int)Devices.hmi) || (deviceType == (int)Devices.tablet)))
                 {
                     Functions.progress(progressBar);
                     Functions.replaceText(stageText, "Setting static IP address...");
@@ -740,7 +735,7 @@ namespace OptimateConfigurationApp
                         string tmp = file.Split('\\').Last();
                         if (allowedFiles.Contains(tmp.ToLowerInvariant()))
                         {
-                            string ext = System.IO.Path.GetExtension(file);
+                            string ext = Path.GetExtension(file);
                             if (ext == string.Empty)
                             {
                                 Directory.Delete(file, true);
