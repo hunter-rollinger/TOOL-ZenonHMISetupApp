@@ -651,11 +651,15 @@ namespace OptimateConfigurationApp
                     Functions.replaceText(stageText, "Setting device name and description...");
                     try
                     {
-                        if (deviceType != (int)Devices.other)
+                        if (!string.IsNullOrWhiteSpace(serialNumber))
                         {
                             string oldName = "";
                             string newName = "";
                             string oldDesc = "";
+
+                            serialNumber = serialNumber.ToUpperInvariant();
+                            if (serialNumber.First() != 'S') { serialNumber = string.Concat('S', serialNumber); }
+
                             if (deviceType == (int)Devices.tablet) { newName = $"{serialNumber}-TABLET"; }
                             else if (deviceType == (int)Devices.hmi) { newName = $"{serialNumber}-HMI"; }
                             
@@ -679,6 +683,10 @@ namespace OptimateConfigurationApp
                             {
                                 Functions.newLine(outputText, $"Computer name already set.");
                             }
+                        }
+                        else
+                        {
+                            Functions.newLine(outputText, $"Computer name empty. Skipping...");
                         }
                     }
                     catch(Exception ex)
