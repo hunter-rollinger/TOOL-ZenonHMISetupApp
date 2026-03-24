@@ -1,0 +1,13 @@
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net6.0-windows10.0.26100.0\Interop.IWshRuntimeLibrary.dll
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net6.0-windows10.0.26100.0\Interop.Shell32.dll
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net6.0-windows10.0.26100.0\Interop.NetFwTypeLib.dll
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net6.0-windows10.0.26100.0\OptimateConfigurationApp.csproj.ResolveComReference.cache
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net6.0-windows10.0.26100.0\OptimateConfigurationApp.MainForm.resources
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net6.0-windows10.0.26100.0\OptimateConfigurationApp.SetupForm.resources
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net6.0-windows10.0.26100.0\OptimateConfigurationApp.SetupProgressForm.resources
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net6.0-windows10.0.26100.0\OptimateConfigurationApp.csproj.GenerateResource.cache
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net6.0-windows10.0.26100.0\OptimateConfigurationApp.GeneratedMSBuildEditorConfig.editorconfig
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net6.0-windows10.0.26100.0\OptimateConfigurationApp.AssemblyInfoInputs.cache
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net6.0-windows10.0.26100.0\OptimateConfigurationApp.AssemblyInfo.cs
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net6.0-windows10.0.26100.0\OptimateConfigurationApp.csproj.CoreCompileInputs.cache
+C:\~REPOs\T - OptimateSetupApp\obj\Debug\net6.0-windows10.0.26100.0\OptimateConfigurationApp.sourcelink.json
