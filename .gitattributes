@@ -1,3 +1,8 @@
+Data1.cab filter=lfs diff=lfs merge=lfs -text
+wireshark426.exe filter=lfs diff=lfs merge=lfs -text
+OptimateConfigurationApp.zip filter=lfs diff=lfs merge=lfs -text
+OptimateConfigurationApp.dll filter=lfs diff=lfs merge=lfs -text
+OptimateConfigurationApp.exe filter=lfs diff=lfs merge=lfs -text
 /bin/Debug/net8.0-windows/Data1.cab filter=lfs diff=lfs merge=lfs -text
 /bin/Debug/net8.0-windows/OptimateConfigurationApp.dll filter=lfs diff=lfs merge=lfs -text
 /bin/Debug/net8.0-windows10.0.26100.0/Data1.cab filter=lfs diff=lfs merge=lfs -text
